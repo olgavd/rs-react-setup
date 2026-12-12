@@ -67,3 +67,10 @@
 ### Decisions
 
 - **Behavior-driven testing:** Focused component tests on user-visible behavior (typing a city, selecting units, submitting the form, verifying loading indicators, weather results, error alerts, and saved list actions) via accessible roles and labels rather than testing internal component state.
+
+## Session 7 — Unit Tests & Final Verification
+
+### Done
+
+- Added unit tests for `locationsReducer` (`src/reducers/locationsReducer.test.ts`) and `useLocalStorage` (`src/hooks/useLocalStorage.test.ts`).
+- Verified `Oxlint`, `Oxfmt`, production build, and test coverage thresholds.
