@@ -48,9 +48,10 @@
 ### Done
 
 - Assembled the Weather Dashboard in `src/App.tsx`, connecting `SearchBar`, `WeatherCard`, `SavedLocations`, and `ErrorBoundary`.
-- Extracted `useCityWeatherSearch` and `useLocationRefetch` effect hooks with `AbortController` cleanup for city searches and individual saved-location refetches.
+- Extracted state and effect orchestration into `src/hooks/useWeatherDashboard.ts` (`useCurrentSearch` and `useSavedLocationsManager`) with `AbortController` cleanup for city searches and individual saved-location refetches.
 - Connected `useReducer` state persistence with `useLocalStorage` and added a `CrashTrigger` button to demonstrate `ErrorBoundary` recovery.
 
 ### Decisions
 
-- **Effect-driven fetching with cleanup:** Used request trigger objects (`searchRequest`, `refetchRequest`) inside `useEffect` with `AbortController` so rapid consecutive searches or component unmounts cancel in-flight requests and prevent race conditions or memory leaks.
+- **Effect-driven fetching with cleanup:** Used request trigger objects (`searchRequest`, `refetchTarget`) inside `useEffect` with `AbortController` so rapid consecutive searches or component unmounts cancel in-flight requests and prevent race conditions or memory leaks.
+- **Custom controller hook (`useWeatherDashboard`):** Separated search and saved-locations state orchestration from JSX rendering in `App.tsx` to keep components concise and readable.

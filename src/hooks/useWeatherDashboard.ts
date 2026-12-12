@@ -21,87 +21,30 @@ function isAbortError(error: unknown): boolean {
   return error instanceof DOMException && error.name === 'AbortError';
 }
 
-function useSearchEffect(
-  searchRequest: SearchRequest | null,
-  onSuccess: (data: CityWeatherResult) => void,
-  onError: (message: string) => void,
-) {
-  useEffect(() => {
-    if (!searchRequest) return;
-    const controller = new AbortController();
-
-    fetchWeatherByCity(searchRequest.city, controller.signal)
-      .then(onSuccess)
-      .catch((err: unknown) => {
-        if (isAbortError(err)) return;
-        onError(err instanceof Error ? err.message : 'Failed to fetch weather');
-      });
-
-    return () => controller.abort();
-  }, [searchRequest, onSuccess, onError]);
-}
-
-function useRefetchEffect(
-  refetchTarget: RefetchTarget | null,
-  onSuccess: (id: string, weather: CityWeatherResult['weather']) => void,
-  onError: (id: string, message: string) => void,
-) {
-  useEffect(() => {
-    if (!refetchTarget) return;
-    const controller = new AbortController();
-
-    fetchCurrentWeather(refetchTarget.latitude, refetchTarget.longitude, controller.signal)
-      .then((weather) => onSuccess(refetchTarget.id, weather))
-      .catch((err: unknown) => {
-        if (isAbortError(err)) return;
-        onError(refetchTarget.id, err instanceof Error ? err.message : 'Failed to refresh weather');
-      });
-
-    return () => controller.abort();
-  }, [refetchTarget, onSuccess, onError]);
-}
-
-export function useWeatherDashboard() {
-  const [persistedLocations, setPersistedLocations] = useLocalStorage<SavedLocation[]>(
-    'weather_saved_locations',
-    [],
-  );
-  const [savedLocations, dispatch] = useReducer(locationsReducer, persistedLocations, (initial) =>
-    initial.map((item) => (item.status === 'loading' ? { ...item, status: 'idle' } : item)),
-  );
+function useCurrentSearch() {
   const [searchRequest, setSearchRequest] = useState<SearchRequest | null>(null);
-  const [refetchTarget, setRefetchTarget] = useState<RefetchTarget | null>(null);
   const [status, setStatus] = useState<Status>('idle');
   const [result, setResult] = useState<CityWeatherResult | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [activeUnits, setActiveUnits] = useState<Units>('metric');
 
   useEffect(() => {
-    setPersistedLocations(savedLocations);
-  }, [savedLocations, setPersistedLocations]);
+    if (!searchRequest) return;
+    const controller = new AbortController();
 
-  const handleSearchSuccess = useState(() => (data: CityWeatherResult) => {
-    setResult(data);
-    setStatus('success');
-  })[0];
+    fetchWeatherByCity(searchRequest.city, controller.signal)
+      .then((data) => {
+        setResult(data);
+        setStatus('success');
+      })
+      .catch((err: unknown) => {
+        if (isAbortError(err)) return;
+        setError(err instanceof Error ? err.message : 'Failed to fetch weather');
+        setStatus('error');
+      });
 
-  const handleSearchError = useState(() => (message: string) => {
-    setError(message);
-    setStatus('error');
-  })[0];
-
-  const handleRefetchSuccess = useState(
-    () => (id: string, weather: CityWeatherResult['weather']) => {
-      dispatch({ type: 'FETCH_SUCCESS', payload: { id, weather } });
-    },
-  )[0];
-
-  const handleRefetchError = useState(() => (id: string, message: string) => {
-    dispatch({ type: 'FETCH_ERROR', payload: { id, error: message } });
-  })[0];
-
-  useSearchEffect(searchRequest, handleSearchSuccess, handleSearchError);
-  useRefetchEffect(refetchTarget, handleRefetchSuccess, handleRefetchError);
+    return () => controller.abort();
+  }, [searchRequest]);
 
   const searchCity = (city: string, units: Units) => {
     setStatus('loading');
@@ -109,6 +52,40 @@ export function useWeatherDashboard() {
     setActiveUnits(units);
     setSearchRequest((prev) => ({ city, units, requestId: (prev?.requestId ?? 0) + 1 }));
   };
+
+  return { status, result, error, activeUnits, searchCity };
+}
+
+function useSavedLocationsManager() {
+  const [persistedLocations, setPersistedLocations] = useLocalStorage<SavedLocation[]>(
+    'weather_saved_locations',
+    [],
+  );
+  const [savedLocations, dispatch] = useReducer(locationsReducer, persistedLocations, (initial) =>
+    initial.map((item) => (item.status === 'loading' ? { ...item, status: 'idle' } : item)),
+  );
+  const [refetchTarget, setRefetchTarget] = useState<RefetchTarget | null>(null);
+
+  useEffect(() => {
+    setPersistedLocations(savedLocations);
+  }, [savedLocations, setPersistedLocations]);
+
+  useEffect(() => {
+    if (!refetchTarget) return;
+    const controller = new AbortController();
+
+    fetchCurrentWeather(refetchTarget.latitude, refetchTarget.longitude, controller.signal)
+      .then((weather) => {
+        dispatch({ type: 'FETCH_SUCCESS', payload: { id: refetchTarget.id, weather } });
+      })
+      .catch((err: unknown) => {
+        if (isAbortError(err)) return;
+        const message = err instanceof Error ? err.message : 'Failed to refresh weather';
+        dispatch({ type: 'FETCH_ERROR', payload: { id: refetchTarget.id, error: message } });
+      });
+
+    return () => controller.abort();
+  }, [refetchTarget]);
 
   const refetchLocation = (id: string) => {
     const target = savedLocations.find((item) => item.id === id);
@@ -122,14 +99,12 @@ export function useWeatherDashboard() {
     }));
   };
 
-  return {
-    savedLocations,
-    dispatch,
-    status,
-    result,
-    error,
-    activeUnits,
-    searchCity,
-    refetchLocation,
-  };
+  return { savedLocations, dispatch, refetchLocation };
+}
+
+export function useWeatherDashboard() {
+  const search = useCurrentSearch();
+  const locations = useSavedLocationsManager();
+
+  return { ...search, ...locations };
 }
