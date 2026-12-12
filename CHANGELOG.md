@@ -29,3 +29,16 @@
 ### Decisions
 
 - **Custom hook extraction (`useLocalStorage`):** Extracted `localStorage` read/write logic into a generic custom hook rather than keeping it inline in `App`. This decouples persistence from UI rendering, prevents state initialization bugs on reload, and enables isolated hook testing.
+
+## Session 4 — UI Components & Error Boundary
+
+### Done
+
+- Created `src/utils/weatherFormat.ts` to format temperatures (`metric` / `imperial`) and map WMO weather codes to human-readable descriptions.
+- Implemented `SearchBar`, `WeatherCard`, and `SavedLocations` functional components with accessible semantic markup (`<output>`, `role="alert"`, `aria-label`).
+- Implemented class-based `ErrorBoundary` component in `src/components/ErrorBoundary.tsx` with error logging and state recovery (`Try again`).
+
+### Decisions
+
+- **UI decomposition:** Split the interface into focused presentational and form components (`SearchBar`, `WeatherCard`, `SavedLocations`) to avoid a monolithic "God component" and follow DRY/SRP principles.
+- **Error Boundary placement & recovery:** Designed `ErrorBoundary` as a reusable wrapper with `getDerivedStateFromError` and `componentDidCatch` to isolate unexpected rendering crashes and allow users to reset the error state without reloading the entire page.
