@@ -42,3 +42,15 @@
 
 - **UI decomposition:** Split the interface into focused presentational and form components (`SearchBar`, `WeatherCard`, `SavedLocations`) to avoid a monolithic "God component" and follow DRY/SRP principles.
 - **Error Boundary placement & recovery:** Designed `ErrorBoundary` as a reusable wrapper with `getDerivedStateFromError` and `componentDidCatch` to isolate unexpected rendering crashes and allow users to reset the error state without reloading the entire page.
+
+## Session 5 — App Integration, Effects & Cleanup
+
+### Done
+
+- Assembled the Weather Dashboard in `src/App.tsx`, connecting `SearchBar`, `WeatherCard`, `SavedLocations`, and `ErrorBoundary`.
+- Extracted `useCityWeatherSearch` and `useLocationRefetch` effect hooks with `AbortController` cleanup for city searches and individual saved-location refetches.
+- Connected `useReducer` state persistence with `useLocalStorage` and added a `CrashTrigger` button to demonstrate `ErrorBoundary` recovery.
+
+### Decisions
+
+- **Effect-driven fetching with cleanup:** Used request trigger objects (`searchRequest`, `refetchRequest`) inside `useEffect` with `AbortController` so rapid consecutive searches or component unmounts cancel in-flight requests and prevent race conditions or memory leaks.
