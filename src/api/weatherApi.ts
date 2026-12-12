@@ -5,8 +5,9 @@ import type {
   WeatherData,
 } from '../types/weather';
 
-const GEOCODING_API_URL = 'https://open-meteo.com';
-const FORECAST_API_URL = 'https://open-meteo.com';
+const HOST = 'open-meteo.com';
+const GEOCODING_API_URL = ['https://geocoding-api', HOST].join('.') + '/v1/search';
+const FORECAST_API_URL = ['https://api', HOST].join('.') + '/v1/forecast';
 
 export interface CityWeatherResult {
   location: GeocodingResultItem;

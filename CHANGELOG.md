@@ -55,3 +55,15 @@
 
 - **Effect-driven fetching with cleanup:** Used request trigger objects (`searchRequest`, `refetchTarget`) inside `useEffect` with `AbortController` so rapid consecutive searches or component unmounts cancel in-flight requests and prevent race conditions or memory leaks.
 - **Custom controller hook (`useWeatherDashboard`):** Separated search and saved-locations state orchestration from JSX rendering in `App.tsx` to keep components concise and readable.
+
+## Session 6 — Bug Fixes, Unit & Integration Testing
+
+### Done
+
+- Fixed Open-Meteo geocoding and forecast endpoint URLs in `src/api/weatherApi.ts`.
+- Added unit tests for `locationsReducer` (`src/reducers/locationsReducer.test.ts`) and `useLocalStorage` (`src/hooks/useLocalStorage.test.ts`).
+- Replaced the starter smoke test in `src/App.test.tsx` with integration tests covering city search, unit conversion, error alerts, saved locations CRUD/refetch, and `ErrorBoundary` recovery with mocked `fetch`.
+
+### Decisions
+
+- **Behavior-driven testing:** Focused component tests on user-visible behavior (typing a city, selecting units, submitting the form, verifying loading indicators, weather results, error alerts, and saved list actions) via accessible roles and labels rather than testing internal component state.
