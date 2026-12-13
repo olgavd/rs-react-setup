@@ -74,3 +74,15 @@
 
 - Added unit tests for `locationsReducer` (`src/reducers/locationsReducer.test.ts`) and `useLocalStorage` (`src/hooks/useLocalStorage.test.ts`).
 - Verified `Oxlint`, `Oxfmt`, production build, and test coverage thresholds.
+
+## Session 8 — Dark Theme, Table Layout & Deployment
+
+### Done
+
+- Added dark theme CSS styling in `src/App.css` and imported it into `src/App.tsx`.
+- Converted `SavedLocations` from a card grid to a semantic HTML table (`<table>`, `<thead>`, `<tbody>`) with columns for city, weather, and actions.
+- Deployed the application to GitHub Pages and verified production build and CI checks.
+
+### Decisions
+
+- **Plain CSS & semantic table:** Used custom CSS variables and a semantic `<table>` instead of third-party component libraries (forbidden by task rules) to keep bundle size small, improve tabular readability, and preserve accessible roles/labels in tests.

@@ -9,11 +9,20 @@ interface WeatherCardProps {
   error: string | null;
   isSaved: boolean;
   onSave: () => void;
+  onClear: () => void;
 }
 
-export function WeatherCard({ status, result, units, error, isSaved, onSave }: WeatherCardProps) {
+export function WeatherCard({
+  status,
+  result,
+  units,
+  error,
+  isSaved,
+  onSave,
+  onClear,
+}: WeatherCardProps) {
   if (status === 'idle') {
-    return <p>Search for a city to see current weather.</p>;
+    return null;
   }
 
   if (status === 'loading') {
@@ -36,9 +45,14 @@ export function WeatherCard({ status, result, units, error, isSaved, onSave }: W
       <h2>{locationTitle}</h2>
       <p>{formatTemperature(weather.tempC, units)}</p>
       <p>{getWeatherDescription(weather.code)}</p>
-      <button type="button" onClick={onSave} disabled={isSaved}>
-        {isSaved ? 'Saved' : 'Save location'}
-      </button>
+      <div className="card-actions">
+        <button type="button" onClick={onSave} disabled={isSaved}>
+          {isSaved ? 'Saved' : 'Save location'}
+        </button>
+        <button type="button" onClick={onClear} className="secondary-btn">
+          Clear
+        </button>
+      </div>
     </section>
   );
 }

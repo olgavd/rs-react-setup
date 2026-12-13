@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { CityWeatherResult } from './api/weatherApi';
+import './App.css';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { SavedLocations } from './components/SavedLocations';
 import { SearchBar } from './components/SearchBar';
@@ -50,6 +51,7 @@ function WeatherDashboard() {
     error,
     activeUnits,
     searchCity,
+    clearSearch,
     refetchLocation,
   } = useWeatherDashboard();
 
@@ -67,7 +69,11 @@ function WeatherDashboard() {
         <h1>Weather Dashboard</h1>
         <CrashTrigger />
       </header>
-      <SearchBar onSearch={searchCity} isLoading={status === 'loading'} />
+      <SearchBar
+        onSearch={searchCity}
+        isLoading={status === 'loading'}
+        showHint={status === 'idle'}
+      />
       <WeatherCard
         status={status}
         result={result}
@@ -75,6 +81,7 @@ function WeatherDashboard() {
         error={error}
         isSaved={isCurrentSaved}
         onSave={handleSaveLocation}
+        onClear={clearSearch}
       />
       <SavedLocations
         locations={savedLocations}

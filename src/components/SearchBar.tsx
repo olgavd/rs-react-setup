@@ -4,9 +4,10 @@ import type { Units } from '../types/weather';
 interface SearchBarProps {
   onSearch: (city: string, units: Units) => void;
   isLoading: boolean;
+  showHint: boolean;
 }
 
-export function SearchBar({ onSearch, isLoading }: SearchBarProps) {
+export function SearchBar({ onSearch, isLoading, showHint }: SearchBarProps) {
   const [city, setCity] = useState('');
   const [units, setUnits] = useState<Units>('metric');
 
@@ -19,6 +20,7 @@ export function SearchBar({ onSearch, isLoading }: SearchBarProps) {
 
   return (
     <form onSubmit={handleSubmit} aria-label="City weather search">
+      {showHint && <p className="search-hint">Search weather by city</p>}
       <input
         type="text"
         value={city}

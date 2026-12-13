@@ -7,44 +7,57 @@ interface SavedLocationsProps {
   onRemove: (id: string) => void;
 }
 
-interface SavedLocationItemProps {
+interface SavedLocationRowProps {
   location: SavedLocation;
   onRefetch: (id: string) => void;
   onRemove: (id: string) => void;
 }
 
-function SavedLocationItem({ location, onRefetch, onRemove }: SavedLocationItemProps) {
+function LocationWeatherCell({ location }: { location: SavedLocation }) {
+  if (location.status === 'loading') {
+    return <output>Updating...</output>;
+  }
+  if (location.status === 'error') {
+    return <span role="alert">{location.error ?? 'Failed to update weather.'}</span>;
+  }
+  if (!location.weather) {
+    return <span>—</span>;
+  }
+  return (
+    <>
+      <strong>{formatTemperature(location.weather.tempC, location.units)}</strong>{' '}
+      <span className="weather-desc">{getWeatherDescription(location.weather.code)}</span>
+    </>
+  );
+}
+
+function SavedLocationRow({ location, onRefetch, onRemove }: SavedLocationRowProps) {
   const isLoading = location.status === 'loading';
 
   return (
-    <li>
-      <h3>{location.name}</h3>
-      {isLoading && <output>Updating...</output>}
-      {location.status === 'error' && (
-        <p role="alert">{location.error ?? 'Failed to update weather.'}</p>
-      )}
-      {location.weather && !isLoading && location.status !== 'error' && (
-        <div>
-          <p>{formatTemperature(location.weather.tempC, location.units)}</p>
-          <p>{getWeatherDescription(location.weather.code)}</p>
-        </div>
-      )}
-      <button
-        type="button"
-        onClick={() => onRefetch(location.id)}
-        disabled={isLoading}
-        aria-label={`Refresh weather for ${location.name}`}
-      >
-        Refresh
-      </button>
-      <button
-        type="button"
-        onClick={() => onRemove(location.id)}
-        aria-label={`Remove ${location.name}`}
-      >
-        Remove
-      </button>
-    </li>
+    <tr>
+      <td>{location.name}</td>
+      <td>
+        <LocationWeatherCell location={location} />
+      </td>
+      <td className="actions-cell">
+        <button
+          type="button"
+          onClick={() => onRefetch(location.id)}
+          disabled={isLoading}
+          aria-label={`Refresh weather for ${location.name}`}
+        >
+          Refresh
+        </button>
+        <button
+          type="button"
+          onClick={() => onRemove(location.id)}
+          aria-label={`Remove ${location.name}`}
+        >
+          Remove
+        </button>
+      </td>
+    </tr>
   );
 }
 
@@ -55,16 +68,25 @@ export function SavedLocations({ locations, onRefetch, onRemove }: SavedLocation
       {locations.length === 0 ? (
         <p>No saved locations yet.</p>
       ) : (
-        <ul>
-          {locations.map((location) => (
-            <SavedLocationItem
-              key={location.id}
-              location={location}
-              onRefetch={onRefetch}
-              onRemove={onRemove}
-            />
-          ))}
-        </ul>
+        <table>
+          <thead>
+            <tr>
+              <th>City</th>
+              <th>Weather</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {locations.map((location) => (
+              <SavedLocationRow
+                key={location.id}
+                location={location}
+                onRefetch={onRefetch}
+                onRemove={onRemove}
+              />
+            ))}
+          </tbody>
+        </table>
       )}
     </section>
   );

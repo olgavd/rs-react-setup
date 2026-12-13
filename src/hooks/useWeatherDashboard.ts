@@ -53,7 +53,14 @@ function useCurrentSearch() {
     setSearchRequest((prev) => ({ city, units, requestId: (prev?.requestId ?? 0) + 1 }));
   };
 
-  return { status, result, error, activeUnits, searchCity };
+  const clearSearch = () => {
+    setSearchRequest(null);
+    setStatus('idle');
+    setResult(null);
+    setError(null);
+  };
+
+  return { status, result, error, activeUnits, searchCity, clearSearch };
 }
 
 function useSavedLocationsManager() {
