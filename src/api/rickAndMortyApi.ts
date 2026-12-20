@@ -1,6 +1,6 @@
 import type { Character, CharactersResponse } from '../types/character';
 
-const BASE_URL = 'https://rickandmortyapi.com';
+const BASE_URL = 'https://rickandmortyapi.com/api';
 
 const EMPTY_RESPONSE: CharactersResponse = {
   info: {

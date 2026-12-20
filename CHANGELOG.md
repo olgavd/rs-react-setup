@@ -23,3 +23,7 @@
 - **Search & Pagination Controls (`src/components/SearchBar.tsx`, `src/components/Pagination.tsx`):** Added accessible search form and pagination controls synced with URL state.
 
 - **Catalog & Master-Detail Views (`src/pages/CharactersPage.tsx`, `src/pages/CharacterDetails.tsx`):** Implemented URL-driven pagination and search with invalid page normalization (`replace: true`), race-condition protection via `AbortController`, and a side-by-side detail panel rendered through `<Outlet />` while preserving query parameters.
+
+- **App Route Tree (`src/App.tsx`):** Configured `<BrowserRouter>` and `<Routes>` with root redirect to `/characters?page=1`, nested `<Route path=":id">` for master-detail rendering, `/about`, and `*` catch-all fallback for 404.
+
+- **API Endpoint Fix (`src/api/rickAndMortyApi.ts`):** Updated `BASE_URL` to include the `/api` path prefix to resolve CORS errors when fetching character data.
