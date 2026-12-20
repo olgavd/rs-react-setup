@@ -19,8 +19,8 @@ export class CatalogPage {
     this.detailsPanel = page.getByRole('complementary', { name: 'Character details' });
   }
 
-  async goto(path = '/') {
-    await this.page.goto(path);
+  async goto(path = '') {
+    await this.page.goto(path.replace(/^\/+/u, ''));
   }
 
   async search(query: string) {

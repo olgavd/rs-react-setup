@@ -31,3 +31,8 @@
 - **Unit Tests (`src/api/rickAndMortyApi.test.ts`, `src/App.test.tsx`):** Added Vitest and React Testing Library unit tests covering API fetching, pagination, search reset, nested master-detail `Outlet`, About, and 404 routes (reaching 86.84% statement coverage).
 
 - **E2E Tests (`e2e/pages/CatalogPage.ts`, `e2e/catalog.spec.ts`):** Added Playwright end-to-end tests using the Page Object Model (POM) and `page.route` network interception covering pagination, master-detail open/close with preserved query parameters, search with page reset, and 404 fallback against the production preview build.
+
+### Fixed / Changed
+
+- **E2E & Routing Base Path Alignment**: Synchronized Playwright's `baseURL` and `webServer.url` with Vite's `base: '/rs-react-setup/routing/'` and React Router's `basename` (`import.meta.env.BASE_URL`), normalized leading slashes in `CatalogPage.goto()`, and added `@types/node` for Node.js globals in `playwright.config.ts`.
+  - **Justification**: Ensures E2E tests run against the production build under the exact subpath used in GitHub Pages deployment while resolving relative page navigations and TypeScript Node environment checks cleanly.
