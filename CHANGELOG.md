@@ -36,3 +36,8 @@
 
 - **E2E & Routing Base Path Alignment**: Synchronized Playwright's `baseURL` and `webServer.url` with Vite's `base: '/rs-react-setup/routing/'` and React Router's `basename` (`import.meta.env.BASE_URL`), normalized leading slashes in `CatalogPage.goto()`, and added `@types/node` for Node.js globals in `playwright.config.ts`.
   - **Justification**: Ensures E2E tests run against the production build under the exact subpath used in GitHub Pages deployment while resolving relative page navigations and TypeScript Node environment checks cleanly.
+
+### Fixed / Changed
+
+- **Build & GitHub Pages 404 Fallback**: Moved copying `dist/index.html` to `dist/404.html` from the `build` script into a separate `postbuild` lifecycle script in `package.json`.
+  - **Justification**: Ensures CLI flags passed during deployment (such as `pnpm build --base=/rs-react-setup/routing/`) are forwarded directly to `vite build` instead of the trailing `node` command.
