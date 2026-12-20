@@ -27,3 +27,5 @@
 - **App Route Tree (`src/App.tsx`):** Configured `<BrowserRouter>` and `<Routes>` with root redirect to `/characters?page=1`, nested `<Route path=":id">` for master-detail rendering, `/about`, and `*` catch-all fallback for 404.
 
 - **API Endpoint Fix (`src/api/rickAndMortyApi.ts`):** Updated `BASE_URL` to include the `/api` path prefix to resolve CORS errors when fetching character data.
+
+- **Unit Tests (`src/api/rickAndMortyApi.test.ts`, `src/App.test.tsx`):** Added Vitest and React Testing Library unit tests covering API fetching, pagination, search reset, nested master-detail `Outlet`, About, and 404 routes (reaching 86.84% statement coverage).
