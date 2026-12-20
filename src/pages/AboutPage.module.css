@@ -1,0 +1,19 @@
+.section {
+  max-width: 680px;
+  line-height: 1.6;
+}
+
+.title {
+  margin-top: 0;
+  font-size: 1.75rem;
+}
+
+.link {
+  color: #0284c7;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.link:hover {
+  color: #0369a1;
+}

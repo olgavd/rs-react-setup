@@ -17,3 +17,5 @@
 - **API client (`src/api/rickAndMortyApi.ts`):** Added `fetchCharacters` and `fetchCharacterById` with `AbortSignal` support to prevent race conditions during rapid navigation and graceful handling of HTTP 404 responses on empty search results.
 
 - **Shared Layout (`src/components/Layout.tsx`, `src/components/Layout.module.css`):** Implemented the root application layout with semantic navigation using `NavLink` (with active state highlighting) and a nested `<Outlet />` to render child routes.
+
+- **Static & Fallback Pages (`src/pages/AboutPage.tsx`, `src/pages/NotFoundPage.tsx`):** Added the About page with author info and RS School course link, plus a 404 fallback page with a link returning to `/characters?page=1`.
