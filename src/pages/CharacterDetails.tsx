@@ -10,11 +10,7 @@ interface DetailFetchState {
   error: string | null;
 }
 
-export function CharacterDetails() {
-  const { id } = useParams();
-  const navigate = useNavigate();
-  const [searchParams] = useSearchParams();
-
+function useCharacterDetails(id: string | undefined) {
   const [state, setState] = useState<DetailFetchState>({
     fetchedId: '',
     character: null,
@@ -30,22 +26,14 @@ export function CharacterDetails() {
 
     fetchCharacterById(id, controller.signal)
       .then((data) => {
-        setState({
-          fetchedId: id,
-          character: data,
-          error: null,
-        });
+        setState({ fetchedId: id, character: data, error: null });
       })
       .catch((err: unknown) => {
         if (controller.signal.aborted) {
           return;
         }
         const message = err instanceof Error ? err.message : 'Failed to load character';
-        setState({
-          fetchedId: id,
-          character: null,
-          error: message,
-        });
+        setState({ fetchedId: id, character: null, error: message });
       });
 
     return () => {
@@ -53,14 +41,23 @@ export function CharacterDetails() {
     };
   }, [id]);
 
+  return {
+    isLoading: Boolean(id) && state.fetchedId !== id,
+    character: state.fetchedId === id ? state.character : null,
+    error: state.fetchedId === id ? state.error : null,
+  };
+}
+
+export function CharacterDetails() {
+  const { id } = useParams();
+  const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const { isLoading, character, error } = useCharacterDetails(id);
+
   const handleClose = () => {
     const query = searchParams.toString();
     navigate(query ? `/characters?${query}` : '/characters?page=1');
   };
-
-  const isLoading = Boolean(id) && state.fetchedId !== id;
-  const character = state.fetchedId === id ? state.character : null;
-  const error = state.fetchedId === id ? state.error : null;
 
   return (
     <aside className={styles.panel} aria-label="Character details">
@@ -72,7 +69,6 @@ export function CharacterDetails() {
       </div>
 
       {isLoading && <p className={styles.status}>Loading details...</p>}
-
       {error && <p className={styles.error}>{error}</p>}
 
       {character && !isLoading && (

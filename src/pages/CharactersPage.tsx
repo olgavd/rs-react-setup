@@ -3,7 +3,7 @@ import { Link, Outlet, useParams, useSearchParams } from 'react-router';
 import { fetchCharacters } from '../api/rickAndMortyApi';
 import { Pagination } from '../components/Pagination';
 import { SearchBar } from '../components/SearchBar';
-import type { CharactersResponse } from '../types/character';
+import type { Character, CharactersResponse } from '../types/character';
 import styles from './CharactersPage.module.css';
 
 interface ListFetchState {
@@ -17,35 +17,15 @@ function parseValidPage(rawPage: string | null): number | null {
     return null;
   }
   const parsed = Number(rawPage);
-  if (!Number.isInteger(parsed) || parsed < 1) {
-    return null;
-  }
-  return parsed;
+  return Number.isInteger(parsed) && parsed >= 1 ? parsed : null;
 }
 
-export function CharactersPage() {
-  const [searchParams, setSearchParams] = useSearchParams();
-  const { id: selectedId } = useParams();
-
-  const rawPage = searchParams.get('page');
-  const validPage = parseValidPage(rawPage);
-  const currentPage = validPage ?? 1;
-  const searchQuery = searchParams.get('search') ?? '';
-
+function useCharactersList(validPage: number | null, currentPage: number, searchQuery: string) {
   const [state, setState] = useState<ListFetchState>({
     requestKey: '',
     data: null,
     error: null,
   });
-
-  // Гарантируем, что в URL всегда присутствует валидный параметр ?page=1
-  useEffect(() => {
-    if (validPage === null) {
-      const nextParams = new URLSearchParams(searchParams);
-      nextParams.set('page', '1');
-      setSearchParams(nextParams, { replace: true });
-    }
-  }, [validPage, searchParams, setSearchParams]);
 
   const currentRequestKey = `${currentPage}::${searchQuery}`;
 
@@ -58,22 +38,14 @@ export function CharactersPage() {
 
     fetchCharacters(currentPage, searchQuery, controller.signal)
       .then((response) => {
-        setState({
-          requestKey: currentRequestKey,
-          data: response,
-          error: null,
-        });
+        setState({ requestKey: currentRequestKey, data: response, error: null });
       })
       .catch((err: unknown) => {
         if (controller.signal.aborted) {
           return;
         }
         const message = err instanceof Error ? err.message : 'Failed to fetch characters';
-        setState({
-          requestKey: currentRequestKey,
-          data: null,
-          error: message,
-        });
+        setState({ requestKey: currentRequestKey, data: null, error: message });
       });
 
     return () => {
@@ -81,9 +53,61 @@ export function CharactersPage() {
     };
   }, [validPage, currentPage, searchQuery, currentRequestKey]);
 
+  return {
+    isLoading: validPage === null || state.requestKey !== currentRequestKey,
+    data: state.requestKey === currentRequestKey ? state.data : null,
+    error: state.requestKey === currentRequestKey ? state.error : null,
+  };
+}
+
+interface CharacterCardProps {
+  character: Character;
+  isSelected: boolean;
+  queryString: string;
+}
+
+function CharacterCard({ character, isSelected, queryString }: CharacterCardProps) {
+  const detailPath = queryString
+    ? `/characters/${character.id}?${queryString}`
+    : `/characters/${character.id}?page=1`;
+
+  return (
+    <li>
+      <Link
+        to={detailPath}
+        className={isSelected ? `${styles.cardLink} ${styles.activeCard}` : styles.cardLink}
+      >
+        <img src={character.image} alt={character.name} className={styles.cardImage} />
+        <div className={styles.cardBody}>
+          <h2 className={styles.cardTitle}>{character.name}</h2>
+          <p className={styles.cardMeta}>
+            {character.status} — {character.species}
+          </p>
+        </div>
+      </Link>
+    </li>
+  );
+}
+
+export function CharactersPage() {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const { id: selectedId } = useParams();
+
+  const validPage = parseValidPage(searchParams.get('page'));
+  const currentPage = validPage ?? 1;
+  const searchQuery = searchParams.get('search') ?? '';
+  const { isLoading, data, error } = useCharactersList(validPage, currentPage, searchQuery);
+
+  useEffect(() => {
+    if (validPage === null) {
+      const nextParams = new URLSearchParams(searchParams);
+      nextParams.set('page', '1');
+      setSearchParams(nextParams, { replace: true });
+    }
+  }, [validPage, searchParams, setSearchParams]);
+
   const handleSearch = (nextSearch: string) => {
-    const nextParams = new URLSearchParams();
-    nextParams.set('page', '1');
+    const nextParams = new URLSearchParams({ page: '1' });
     if (nextSearch) {
       nextParams.set('search', nextSearch);
     }
@@ -96,69 +120,35 @@ export function CharactersPage() {
     setSearchParams(nextParams);
   };
 
-  const isLoading = validPage === null || state.requestKey !== currentRequestKey;
-  const data = state.requestKey === currentRequestKey ? state.data : null;
-  const error = state.requestKey === currentRequestKey ? state.error : null;
-
   const queryString = searchParams.toString();
-  const hasSelectedDetails = Boolean(selectedId);
 
   return (
     <section>
       <h1 className={styles.pageTitle}>Characters</h1>
-
       <SearchBar key={searchQuery} initialValue={searchQuery} onSearch={handleSearch} />
-
       <div
         className={
-          hasSelectedDetails
-            ? `${styles.contentLayout} ${styles.withDetails}`
-            : styles.contentLayout
+          selectedId ? `${styles.contentLayout} ${styles.withDetails}` : styles.contentLayout
         }
       >
         <div>
           {isLoading && <p className={styles.statusMessage}>Loading characters...</p>}
-
           {error && <p className={styles.errorMessage}>{error}</p>}
-
           {!isLoading && !error && data && data.results.length === 0 && (
             <p className={styles.statusMessage}>No characters found.</p>
           )}
-
           {!isLoading && !error && data && data.results.length > 0 && (
             <>
               <ul className={styles.grid}>
-                {data.results.map((character) => {
-                  const isSelected = String(character.id) === selectedId;
-                  const detailPath = queryString
-                    ? `/characters/${character.id}?${queryString}`
-                    : `/characters/${character.id}?page=1`;
-
-                  return (
-                    <li key={character.id}>
-                      <Link
-                        to={detailPath}
-                        className={
-                          isSelected ? `${styles.cardLink} ${styles.activeCard}` : styles.cardLink
-                        }
-                      >
-                        <img
-                          src={character.image}
-                          alt={character.name}
-                          className={styles.cardImage}
-                        />
-                        <div className={styles.cardBody}>
-                          <h2 className={styles.cardTitle}>{character.name}</h2>
-                          <p className={styles.cardMeta}>
-                            {character.status} — {character.species}
-                          </p>
-                        </div>
-                      </Link>
-                    </li>
-                  );
-                })}
+                {data.results.map((character) => (
+                  <CharacterCard
+                    key={character.id}
+                    character={character}
+                    isSelected={String(character.id) === selectedId}
+                    queryString={queryString}
+                  />
+                ))}
               </ul>
-
               <Pagination
                 currentPage={currentPage}
                 totalPages={data.info.pages}
@@ -167,7 +157,6 @@ export function CharactersPage() {
             </>
           )}
         </div>
-
         <Outlet />
       </div>
     </section>
