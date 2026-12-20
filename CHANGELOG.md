@@ -21,3 +21,5 @@
 - **Static & Fallback Pages (`src/pages/AboutPage.tsx`, `src/pages/NotFoundPage.tsx`):** Added the About page with author info and RS School course link, plus a 404 fallback page with a link returning to `/characters?page=1`.
 
 - **Search & Pagination Controls (`src/components/SearchBar.tsx`, `src/components/Pagination.tsx`):** Added accessible search form and pagination controls synced with URL state.
+
+- **Catalog & Master-Detail Views (`src/pages/CharactersPage.tsx`, `src/pages/CharacterDetails.tsx`):** Implemented URL-driven pagination and search with invalid page normalization (`replace: true`), race-condition protection via `AbortController`, and a side-by-side detail panel rendered through `<Outlet />` while preserving query parameters.
