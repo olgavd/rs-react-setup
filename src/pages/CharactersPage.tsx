@@ -20,6 +20,44 @@ function parseValidPage(rawPage: string | null): number | null {
   return Number.isInteger(parsed) && parsed >= 1 ? parsed : null;
 }
 
+function useCatalogParams() {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const validPage = parseValidPage(searchParams.get('page'));
+  const currentPage = validPage ?? 1;
+  const searchQuery = searchParams.get('search') ?? '';
+
+  useEffect(() => {
+    if (validPage === null) {
+      const nextParams = new URLSearchParams(searchParams);
+      nextParams.set('page', '1');
+      setSearchParams(nextParams, { replace: true });
+    }
+  }, [validPage, searchParams, setSearchParams]);
+
+  const handleSearch = (nextSearch: string) => {
+    const nextParams = new URLSearchParams({ page: '1' });
+    if (nextSearch) {
+      nextParams.set('search', nextSearch);
+    }
+    setSearchParams(nextParams);
+  };
+
+  const handlePageChange = (nextPage: number) => {
+    const nextParams = new URLSearchParams(searchParams);
+    nextParams.set('page', String(nextPage));
+    setSearchParams(nextParams);
+  };
+
+  return {
+    validPage,
+    currentPage,
+    searchQuery,
+    queryString: searchParams.toString(),
+    handleSearch,
+    handlePageChange,
+  };
+}
+
 function useCharactersList(validPage: number | null, currentPage: number, searchQuery: string) {
   const [state, setState] = useState<ListFetchState>({
     requestKey: '',
@@ -89,38 +127,61 @@ function CharacterCard({ character, isSelected, queryString }: CharacterCardProp
   );
 }
 
+interface CharactersListSectionProps {
+  isLoading: boolean;
+  error: string | null;
+  data: CharactersResponse | null;
+  selectedId: string | undefined;
+  queryString: string;
+  currentPage: number;
+  onPageChange: (page: number) => void;
+}
+
+function CharactersListSection({
+  isLoading,
+  error,
+  data,
+  selectedId,
+  queryString,
+  currentPage,
+  onPageChange,
+}: CharactersListSectionProps) {
+  if (isLoading) {
+    return <p className={styles.statusMessage}>Loading characters...</p>;
+  }
+  if (error) {
+    return <p className={styles.errorMessage}>{error}</p>;
+  }
+  if (!data || data.results.length === 0) {
+    return <p className={styles.statusMessage}>No characters found.</p>;
+  }
+
+  return (
+    <>
+      <ul className={styles.grid}>
+        {data.results.map((character) => (
+          <CharacterCard
+            key={character.id}
+            character={character}
+            isSelected={String(character.id) === selectedId}
+            queryString={queryString}
+          />
+        ))}
+      </ul>
+      <Pagination
+        currentPage={currentPage}
+        totalPages={data.info.pages}
+        onPageChange={onPageChange}
+      />
+    </>
+  );
+}
+
 export function CharactersPage() {
-  const [searchParams, setSearchParams] = useSearchParams();
   const { id: selectedId } = useParams();
-
-  const validPage = parseValidPage(searchParams.get('page'));
-  const currentPage = validPage ?? 1;
-  const searchQuery = searchParams.get('search') ?? '';
+  const { validPage, currentPage, searchQuery, queryString, handleSearch, handlePageChange } =
+    useCatalogParams();
   const { isLoading, data, error } = useCharactersList(validPage, currentPage, searchQuery);
-
-  useEffect(() => {
-    if (validPage === null) {
-      const nextParams = new URLSearchParams(searchParams);
-      nextParams.set('page', '1');
-      setSearchParams(nextParams, { replace: true });
-    }
-  }, [validPage, searchParams, setSearchParams]);
-
-  const handleSearch = (nextSearch: string) => {
-    const nextParams = new URLSearchParams({ page: '1' });
-    if (nextSearch) {
-      nextParams.set('search', nextSearch);
-    }
-    setSearchParams(nextParams);
-  };
-
-  const handlePageChange = (nextPage: number) => {
-    const nextParams = new URLSearchParams(searchParams);
-    nextParams.set('page', String(nextPage));
-    setSearchParams(nextParams);
-  };
-
-  const queryString = searchParams.toString();
 
   return (
     <section>
@@ -132,30 +193,15 @@ export function CharactersPage() {
         }
       >
         <div>
-          {isLoading && <p className={styles.statusMessage}>Loading characters...</p>}
-          {error && <p className={styles.errorMessage}>{error}</p>}
-          {!isLoading && !error && data && data.results.length === 0 && (
-            <p className={styles.statusMessage}>No characters found.</p>
-          )}
-          {!isLoading && !error && data && data.results.length > 0 && (
-            <>
-              <ul className={styles.grid}>
-                {data.results.map((character) => (
-                  <CharacterCard
-                    key={character.id}
-                    character={character}
-                    isSelected={String(character.id) === selectedId}
-                    queryString={queryString}
-                  />
-                ))}
-              </ul>
-              <Pagination
-                currentPage={currentPage}
-                totalPages={data.info.pages}
-                onPageChange={handlePageChange}
-              />
-            </>
-          )}
+          <CharactersListSection
+            isLoading={isLoading}
+            error={error}
+            data={data}
+            selectedId={selectedId}
+            queryString={queryString}
+            currentPage={currentPage}
+            onPageChange={handlePageChange}
+          />
         </div>
         <Outlet />
       </div>
