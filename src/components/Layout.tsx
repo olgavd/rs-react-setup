@@ -1,10 +1,10 @@
 import { Link, NavLink, Outlet } from 'react-router';
 import styles from './Layout.module.css';
 
-export function Layout() {
-  const getLinkClassName = ({ isActive }: { isActive: boolean }): string =>
-    isActive ? `${styles.link} ${styles.activeLink}` : styles.link;
+const getLinkClassName = ({ isActive }: { isActive: boolean }): string =>
+  isActive ? `${styles.link} ${styles.activeLink}` : styles.link;
 
+export function Layout() {
   return (
     <div className={styles.wrapper}>
       <header className={styles.header}>
