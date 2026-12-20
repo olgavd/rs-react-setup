@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { fetchCharacterById, fetchCharacters } from './rickAndMortyApi';
 
-const API_BASE = 'https://rickandmortyapi.com';
+const API_BASE = 'https://rickandmortyapi.com/api';
 
 afterEach(() => {
   vi.restoreAllMocks();
