@@ -7,7 +7,7 @@ import { NotFoundPage } from './pages/NotFoundPage';
 
 export function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <Routes>
         <Route path="/" element={<Layout />}>
           <Route index element={<Navigate to="/characters?page=1" replace />} />
