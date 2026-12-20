@@ -10,7 +10,15 @@ export function AboutPage() {
         with Playwright.
       </p>
       <p>
-        <strong>Author:</strong> RS School Student
+        <strong>Author: </strong>
+        <a
+          href="https://github.com/olgavd"
+          target="_blank"
+          rel="noopener noreferrer"
+          className={styles.link}
+        >
+          olgavd
+        </a>
       </p>
       <p>
         Learn more about the program at{' '}

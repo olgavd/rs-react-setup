@@ -41,3 +41,8 @@
 
 - **Build & GitHub Pages 404 Fallback**: Moved copying `dist/index.html` to `dist/404.html` from the `build` script into a separate `postbuild` lifecycle script in `package.json`.
   - **Justification**: Ensures CLI flags passed during deployment (such as `pnpm build --base=/rs-react-setup/routing/`) are forwarded directly to `vite build` instead of the trailing `node` command.
+
+### Added / Changed
+
+- **About Page Author Link**: Added a direct external link to the author's GitHub profile (`https://github.com`) in `src/pages/AboutPage.tsx`.
+  - **Justification**: Provides reviewers with clear authorship attribution and a clickable reference to the developer's GitHub profile directly on the About page.
