@@ -15,3 +15,5 @@
 
 - **Types (`src/types/character.ts`):** Added strict TypeScript interfaces (`Character`, `ApiPaginationInfo`, `CharactersResponse`) for the Rick and Morty API without `any` or unsafe type assertions.
 - **API client (`src/api/rickAndMortyApi.ts`):** Added `fetchCharacters` and `fetchCharacterById` with `AbortSignal` support to prevent race conditions during rapid navigation and graceful handling of HTTP 404 responses on empty search results.
+
+- **Shared Layout (`src/components/Layout.tsx`, `src/components/Layout.module.css`):** Implemented the root application layout with semantic navigation using `NavLink` (with active state highlighting) and a nested `<Outlet />` to render child routes.
