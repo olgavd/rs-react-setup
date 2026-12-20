@@ -20,7 +20,7 @@ const mockCharacter: Character = {
   gender: 'Male',
   origin: { name: 'Earth (C-137)', url: '' },
   location: { name: 'Citadel of Ricks', url: '' },
-  image: 'https://example.com' + '/avatar.jpeg',
+  image: 'https://example.com',
   episode: [],
   url: '',
   created: '2017-11-04T18:48:46.250Z',
@@ -48,11 +48,11 @@ function renderWithRouter(initialEntries: string[]) {
   );
 }
 
-describe('SPA Routing & Character Catalog', () => {
-  afterEach(() => {
-    vi.restoreAllMocks();
-  });
+afterEach(() => {
+  vi.restoreAllMocks();
+});
 
+describe('Catalog list, pagination, and search', () => {
   it('renders App root and redirects to characters catalog', async () => {
     vi.spyOn(api, 'fetchCharacters').mockResolvedValue(mockListResponse);
     render(<App />);
@@ -78,8 +78,7 @@ describe('SPA Routing & Character Catalog', () => {
     renderWithRouter(['/characters?page=2']);
 
     await screen.findByText('Rick Sanchez');
-    const input = screen.getByRole('searchbox', { name: 'Search characters' });
-    await user.type(input, 'Morty');
+    await user.type(screen.getByRole('searchbox', { name: 'Search characters' }), 'Morty');
     await user.click(screen.getByRole('button', { name: 'Search' }));
 
     expect(await screen.findByText('Page 1 of 2')).toBeInTheDocument();
@@ -88,19 +87,19 @@ describe('SPA Routing & Character Catalog', () => {
     await user.click(screen.getByRole('button', { name: 'Clear' }));
     expect(listSpy).toHaveBeenLastCalledWith(1, '', expect.any(AbortSignal));
   });
+});
 
+describe('Character details, About, and 404 routes', () => {
   it('opens and closes character details inside nested Outlet', async () => {
     const user = userEvent.setup();
     vi.spyOn(api, 'fetchCharacters').mockResolvedValue(mockListResponse);
     vi.spyOn(api, 'fetchCharacterById').mockResolvedValue(mockCharacter);
     renderWithRouter(['/characters?page=1']);
 
-    const cardLink = await screen.findByRole('link', { name: /Rick Sanchez/i });
-    await user.click(cardLink);
-
+    await user.click(await screen.findByRole('link', { name: /Rick Sanchez/iu }));
     expect(await screen.findByText('Citadel of Ricks')).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: 'Close' }));
 
+    await user.click(screen.getByRole('button', { name: 'Close' }));
     expect(
       screen.queryByRole('complementary', { name: 'Character details' }),
     ).not.toBeInTheDocument();
@@ -114,6 +113,6 @@ describe('SPA Routing & Character Catalog', () => {
     await user.click(screen.getByRole('link', { name: 'About' }));
 
     expect(screen.getByRole('heading', { name: 'About the Project' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /RS School React Course/i })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /RS School React Course/iu })).toBeInTheDocument();
   });
 });
