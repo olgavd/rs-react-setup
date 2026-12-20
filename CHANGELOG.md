@@ -29,3 +29,5 @@
 - **API Endpoint Fix (`src/api/rickAndMortyApi.ts`):** Updated `BASE_URL` to include the `/api` path prefix to resolve CORS errors when fetching character data.
 
 - **Unit Tests (`src/api/rickAndMortyApi.test.ts`, `src/App.test.tsx`):** Added Vitest and React Testing Library unit tests covering API fetching, pagination, search reset, nested master-detail `Outlet`, About, and 404 routes (reaching 86.84% statement coverage).
+
+- **E2E Tests (`e2e/pages/CatalogPage.ts`, `e2e/catalog.spec.ts`):** Added Playwright end-to-end tests using the Page Object Model (POM) and `page.route` network interception covering pagination, master-detail open/close with preserved query parameters, search with page reset, and 404 fallback against the production preview build.
