@@ -8,3 +8,10 @@
 - **Selected router:** `react-router` (declarative mode).
   - **Rationale:** Simple and clear configuration via JSX (`BrowserRouter`, `Routes`, `Route`), minimal boilerplate code, and convenient testing via `MemoryRouter`.
   - **Trade-offs:** URL parameters are returned as strings and require explicit type conversion, unlike the strict typing in TanStack Router.
+
+## [Unreleased] - 2026-12-20
+
+### Session 2: API Layer and Data Contracts
+
+- **Types (`src/types/character.ts`):** Added strict TypeScript interfaces (`Character`, `ApiPaginationInfo`, `CharactersResponse`) for the Rick and Morty API without `any` or unsafe type assertions.
+- **API client (`src/api/rickAndMortyApi.ts`):** Added `fetchCharacters` and `fetchCharacterById` with `AbortSignal` support to prevent race conditions during rapid navigation and graceful handling of HTTP 404 responses on empty search results.
