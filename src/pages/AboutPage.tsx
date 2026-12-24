@@ -23,7 +23,7 @@ export function AboutPage() {
       <p>
         Learn more about the program at{' '}
         <a
-          href="https://rs.school"
+          href="https://rs.school/courses/reactjs"
           target="_blank"
           rel="noopener noreferrer"
           className={styles.link}

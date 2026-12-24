@@ -46,3 +46,6 @@
 
 - **About Page Author Link**: Added a direct external link to the author's GitHub profile (`https://github.com`) in `src/pages/AboutPage.tsx`.
   - **Justification**: Provides reviewers with clear authorship attribution and a clickable reference to the developer's GitHub profile directly on the About page.
+
+- **RS School React Course Link**: Updated the external link to the RS School React course on the About page.
+  - **Justification**: Ensures users can navigate directly to the correct React course page from the About section.
