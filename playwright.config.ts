@@ -12,6 +12,7 @@
  * Integrity is checked by scripts/verify-harness.mjs (pre-commit, pre-push, CI).
  * ===================== /AI-COACH-RULES =====================
  */
+/// <reference types="node" />
 import { defineConfig, devices } from '@playwright/test';
 
 const PORT = 4173;
@@ -24,14 +25,14 @@ export default defineConfig({
   retries: process.env.CI ? 2 : 0,
   reporter: 'html',
   use: {
-    baseURL: `http://localhost:${PORT}`,
+    baseURL: `http://localhost:${PORT}/rs-react-setup/routing/`,
     trace: 'on-first-retry',
   },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
   // E2E runs against the production build, matching how the app is graded.
   webServer: {
     command: `pnpm build && pnpm preview --port ${PORT}`,
-    url: `http://localhost:${PORT}`,
+    url: `http://localhost:${PORT}/rs-react-setup/routing/`,
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
   },
