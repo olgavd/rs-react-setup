@@ -1,8 +1,11 @@
 import type { Product } from '../types/product';
 import { isProduct } from '../utils/typeGuards';
 
-export async function getProducts(): Promise<Product[]> {
-  const response = await fetch('https://fakestoreapi.com/products');
+export async function getProducts(signal?: AbortSignal): Promise<Product[]> {
+  const response = await fetch(
+    'https://fakestoreapi.com/products',
+    ...(signal ? [{ signal }] : []),
+  );
 
   if (!response.ok) {
     throw new TypeError(`HTTP error: ${response.status}`);

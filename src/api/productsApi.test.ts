@@ -42,6 +42,17 @@ describe('successful requests', () => {
     expect(fetchMock).toHaveBeenCalledWith('https://fakestoreapi.com/products');
     expect(result).toEqual(validProducts);
   });
+
+  it('passes AbortSignal to fetch', async () => {
+    const fetchMock = mockFetchResponse(validProducts);
+    const controller = new AbortController();
+
+    await getProducts(controller.signal);
+
+    expect(fetchMock).toHaveBeenCalledWith('https://fakestoreapi.com/products', {
+      signal: controller.signal,
+    });
+  });
 });
 
 describe('HTTP errors', () => {
@@ -81,5 +92,18 @@ describe('invalid responses and network errors', () => {
     mockFetchResponse([{ id: 1, title: 'Invalid product' }]);
 
     await expect(getProducts()).rejects.toThrow('Invalid products data: invalid product');
+  });
+});
+
+describe('request cancellation', () => {
+  it('propagates AbortError when the request is aborted', async () => {
+    const abortError = new DOMException('Aborted', 'AbortError');
+    const fetchMock = vi.fn().mockRejectedValue(abortError);
+
+    vi.stubGlobal('fetch', fetchMock);
+
+    const controller = new AbortController();
+
+    await expect(getProducts(controller.signal)).rejects.toThrow(abortError);
   });
 });

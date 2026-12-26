@@ -486,3 +486,19 @@
 - `pnpm exec oxfmt --check .` — passed.
 
 **Status:** Completed.
+
+### Session 14 — API Request Cancellation Support (2026-12-27)
+
+**Implemented:**
+
+- Updated `getProducts()` to accept an optional `AbortSignal`.
+- Passed `AbortSignal` to the `fetch` request when provided.
+- Preserved backward compatibility with calls to `getProducts()` without arguments.
+- Ensured that `AbortError` is propagated without being transformed by the API layer.
+- Added tests verifying signal forwarding and cancellation error propagation.
+
+**Validation:**
+
+- `pnpm test` — 64 tests passed across 5 test files.
+
+**Status:** Completed.
