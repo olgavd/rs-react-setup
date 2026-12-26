@@ -358,3 +358,22 @@
   - Keeps independent tests isolated.
   - Persistence is tested within a single test by reloading the page.
   - Allows verification that cart data survives a page reload.
+
+## [Unreleased] - 2026-12-26
+
+### Session 10: Product Type Definitions
+
+- **Created** `src/types/product.ts`.
+  - Added `Product` interface describing the product structure returned by FakeStore API.
+  - Added `ProductRating` interface describing the nested rating object.
+  - Used explicit TypeScript types instead of `any`.
+
+**Concepts explained:**
+
+- TypeScript interfaces.
+- Nested interfaces.
+- Compile-time type checking versus runtime data validation.
+
+**Next steps:**
+
+- Write tests for product type guards using TDD (Red → Green → Refactor).
