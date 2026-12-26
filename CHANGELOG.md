@@ -464,3 +464,25 @@
 **Next steps:**
 
 - Commit the API implementation and tests.
+
+### Session 13 — Products Store with Zustand (2026-12-27)
+
+**Implemented:**
+
+- Created `src/store/productsStore.ts` using Zustand.
+- Added products state: `products`, `status`, and `error`.
+- Implemented `saveProducts` action.
+- Implemented asynchronous `loadProducts` action using `getProducts`.
+- Added loading, success, and error states.
+- Added protection against duplicate requests while loading.
+- Added handling for aborted requests.
+- Preserved previously loaded products when a request fails.
+- Created `src/store/productsStore.test.ts` with tests for initial state, saving products, loading, errors, and request cancellation.
+
+**Validation:**
+
+- `pnpm test` — 62 tests passed.
+- `pnpm lint` — 0 warnings and 0 errors.
+- `pnpm exec oxfmt --check .` — passed.
+
+**Status:** Completed.
