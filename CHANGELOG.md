@@ -377,3 +377,32 @@
 **Next steps:**
 
 - Write tests for product type guards using TDD (Red → Green → Refactor).
+
+### Session 11 — Product Type Guard Tests (2026-12-27)
+
+**Tests added:**
+
+- Added tests for `isProductRating`:
+  - Valid rating objects.
+  - Invalid input types and missing properties.
+  - Non-finite numeric values (`NaN`, `Infinity`, `-Infinity`).
+  - Acceptance of additional properties.
+- Added tests for `isProduct`:
+  - Valid product objects.
+  - Invalid input types and missing required properties.
+  - Incorrect property types.
+  - Invalid numeric values (`NaN`, `Infinity`).
+  - Invalid nested `rating` objects.
+  - Acceptance of additional properties.
+
+**TDD — RED phase:**
+
+- Added tests before implementing the type guards.
+- Verified that positive tests fail while negative tests pass with the current stub implementations.
+- Test result: 39 passed, 4 failed.
+
+**Next steps:**
+
+- Implement `isProductRating` and make its tests pass (GREEN).
+- Implement `isProduct` and make its tests pass (GREEN).
+- Refactor while keeping all tests passing.
