@@ -406,3 +406,61 @@
 - Implement `isProductRating` and make its tests pass (GREEN).
 - Implement `isProduct` and make its tests pass (GREEN).
 - Refactor while keeping all tests passing.
+
+### Session 12 — Products API and Runtime Validation (2026-12-27)
+
+**Selected:** Runtime validation of API responses using `isProduct`.
+
+**Options considered:**
+
+- Trust the response structure returned by FakeStore API.
+- Validate the response structure at runtime.
+
+**Decision and justification:**
+
+- Runtime validation provides control over data received from the external API.
+- Ensures that the response is an array of valid products before it enters application state.
+- Reuses the existing `isProduct` type guard.
+- Prevents malformed external data from being treated as valid application data.
+
+**Implementation:**
+
+- Created `src/api/productsApi.ts`.
+- Implemented the asynchronous `getProducts()` function.
+- Used `fetch()` to request products from FakeStore API.
+- Added HTTP response validation using `response.ok`.
+- Added runtime validation to ensure the response is an array.
+- Validated every product using the existing `isProduct` type guard.
+- Added explicit error messages for invalid API responses.
+- Defined the return type as `Promise<Product[]>`.
+
+**Concepts explained:**
+
+- Runtime validation.
+- External data validation.
+- Type guards at API boundaries.
+- Compile-time types versus runtime validation.
+- HTTP response handling.
+- Testing asynchronous API functions.
+
+**TDD — RED → GREEN:**
+
+- Added tests for `getProducts()` before implementing the API function.
+- Covered successful responses.
+- Covered HTTP errors (404 and 500).
+- Covered network errors.
+- Covered invalid JSON responses.
+- Covered non-array responses.
+- Covered arrays containing invalid product objects.
+- Implemented `getProducts()` to satisfy the tests.
+
+**Validation:**
+
+- `pnpm build` — passed.
+- `pnpm lint` — passed (0 warnings, 0 errors).
+- `pnpm exec oxfmt --check .` — passed.
+- `pnpm test` — passed (50 tests).
+
+**Next steps:**
+
+- Commit the API implementation and tests.
