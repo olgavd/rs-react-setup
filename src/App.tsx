@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { useProductsStore } from './store/productsStore';
+import { ProductList } from './components/ProductList';
 
 export function App() {
   const loadProducts = useProductsStore((state) => state.loadProducts);
@@ -16,12 +17,8 @@ export function App() {
 
   return (
     <main>
-      <h1>Mini-shop — start here</h1>
-      <p>
-        Open <code>docs/TASK.md</code> for the requirements, then work through them with your AI
-        assistant as a coach (see <code>AGENTS.md</code>). Log every decision in{' '}
-        <code>CHANGELOG.md</code>.
-      </p>
+      <h1>Mini-shop</h1>
+      <ProductList />
     </main>
   );
 }

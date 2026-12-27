@@ -578,3 +578,43 @@
 - `pnpm build` — passed.
 
 **Status:** Completed.
+
+### Session 19 — App Integration and ProductList States (2026-12-27)
+
+**Implemented:**
+
+- Connected `ProductList` to the main `App` component.
+- Added product loading on component mount.
+- Added request cancellation using `AbortController` when the component unmounts.
+- Added a loading message while products are being fetched.
+- Added error message rendering when product loading fails.
+- Extended `App` and `ProductList` unit tests to cover the new behavior.
+
+**Testing:**
+
+- Added tests for product list rendering in `App`.
+- Added tests for loading and error states in `ProductList`.
+- Test suite verification is pending.
+
+**Status:** In progress.
+
+### Session 19 — App Integration and ProductList States (2026-12-27)
+
+**Implemented:**
+
+- Connected `ProductList` to the main `App` component.
+- Added product loading on component mount.
+- Added request cancellation using `AbortController` when the component unmounts.
+- Added a loading message while products are being fetched.
+- Added error message rendering when product loading fails.
+- Extended `App` and `ProductList` unit tests to cover the new behavior.
+
+**Testing:**
+
+- Followed the TDD approach: RED → GREEN.
+- `pnpm test` — 75 tests passed across 7 test files.
+- `pnpm lint` — passed with 0 warnings and 0 errors.
+- `pnpm exec oxfmt --check .` — passed.
+- `pnpm build` — passed.
+
+**Status:** Completed.

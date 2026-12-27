@@ -24,6 +24,8 @@ const mockProducts: Product[] = [
   },
 ];
 
+const { ProductList } = await import('./ProductList');
+
 describe('ProductList', () => {
   beforeEach(() => {
     useProductsStore.setState({
@@ -33,22 +35,41 @@ describe('ProductList', () => {
     });
   });
 
-  it('renders all products from the store', async () => {
-    const { ProductList } = await import('./ProductList');
-
+  it('renders all products from the store', () => {
     render(<ProductList />);
 
     expect(screen.getByText('Fjallraven Backpack')).toBeInTheDocument();
     expect(screen.getByText('Mens Casual Premium Slim Fit T-Shirts')).toBeInTheDocument();
   });
 
-  it('renders an empty message when there are no products', async () => {
+  it('renders an empty message when there are no products', () => {
     useProductsStore.setState({ products: [] });
-
-    const { ProductList } = await import('./ProductList');
 
     render(<ProductList />);
 
     expect(screen.getByText(/no products available/iu)).toBeInTheDocument();
+  });
+
+  it('renders a loading message while products are loading', () => {
+    useProductsStore.setState({
+      products: [],
+      status: 'loading',
+    });
+
+    render(<ProductList />);
+
+    expect(screen.getByText(/loading products/iu)).toBeInTheDocument();
+  });
+
+  it('renders an error message when product loading fails', () => {
+    useProductsStore.setState({
+      products: [],
+      status: 'error',
+      error: 'Network error',
+    });
+
+    render(<ProductList />);
+
+    expect(screen.getByText(/network error/iu)).toBeInTheDocument();
   });
 });
