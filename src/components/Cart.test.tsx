@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { Cart } from './Cart';
 import { useCartStore } from '../store/cartStore';
@@ -32,6 +33,13 @@ function resetStores() {
     products: mockProducts,
     status: 'success',
     error: null,
+  });
+}
+
+function setupCart(quantity = 1) {
+  resetStores();
+  useCartStore.setState({
+    items: [{ productId: 1, quantity }],
   });
 }
 
@@ -69,31 +77,92 @@ describe('Cart contents', () => {
 
     render(<Cart />);
 
-    expect(screen.getByText(/120\.00/u)).toBeInTheDocument();
+    expect(screen.getByText('Total: $120.00')).toBeInTheDocument();
   });
 });
 
-describe('Cart controls', () => {
-  beforeEach(() => {
-    resetStores();
-    useCartStore.setState({
-      items: [{ productId: 1, quantity: 1 }],
-    });
+describe('Cart quantity controls', () => {
+  beforeEach(() => setupCart());
+
+  it('increases product quantity when the button is clicked', async () => {
+    const user = userEvent.setup();
+
+    render(<Cart />);
+
+    await user.click(
+      screen.getByRole('button', {
+        name: /increase backpack quantity/iu,
+      }),
+    );
+
+    expect(screen.getByText('2')).toBeInTheDocument();
   });
 
-  it('shows the increase quantity button', () => {
+  it('decreases product quantity when the button is clicked', async () => {
+    const user = userEvent.setup();
+    setupCart(2);
+
+    render(<Cart />);
+
+    await user.click(
+      screen.getByRole('button', {
+        name: /decrease backpack quantity/iu,
+      }),
+    );
+
+    expect(screen.getByText('1')).toBeInTheDocument();
+  });
+
+  it('disables decrease button when quantity is one', () => {
     render(<Cart />);
 
     expect(
       screen.getByRole('button', {
-        name: /increase backpack quantity/iu,
+        name: /decrease backpack quantity/iu,
       }),
-    ).toBeInTheDocument();
+    ).toBeDisabled();
   });
+});
+
+describe('Cart removal and total', () => {
+  beforeEach(() => setupCart());
 
   it('shows the remove button', () => {
     render(<Cart />);
 
     expect(screen.getByRole('button', { name: /remove backpack/iu })).toBeInTheDocument();
+  });
+
+  it('removes product from cart when the button is clicked', async () => {
+    const user = userEvent.setup();
+
+    render(<Cart />);
+
+    await user.click(
+      screen.getByRole('button', {
+        name: /remove backpack/iu,
+      }),
+    );
+
+    expect(screen.getByText(/cart is empty/iu)).toBeInTheDocument();
+    expect(
+      screen.queryByRole('button', {
+        name: /remove backpack/iu,
+      }),
+    ).not.toBeInTheDocument();
+  });
+
+  it('updates total price when product quantity changes', async () => {
+    const user = userEvent.setup();
+
+    render(<Cart />);
+
+    await user.click(
+      screen.getByRole('button', {
+        name: /increase backpack quantity/iu,
+      }),
+    );
+
+    expect(screen.getByText('Total: $100.00')).toBeInTheDocument();
   });
 });

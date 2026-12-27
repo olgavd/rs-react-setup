@@ -690,3 +690,19 @@
 - Resolved Oxlint warnings.
 - Verified all 91 tests pass.
 - Verified lint reports 0 warnings and 0 errors.
+
+### Session 23 — Cart Interaction Tests (2026-12-27)
+
+#### Tests
+
+- Added user interaction tests with `userEvent`.
+- Tested increasing and decreasing product quantities.
+- Tested disabled decrease button when quantity is one.
+- Tested removing products from the cart.
+- Tested automatic total price recalculation after quantity changes.
+- Refactored Cart tests into smaller groups.
+
+#### Quality
+
+- All 95 tests pass.
+- Oxlint reports 0 warnings and 0 errors.
