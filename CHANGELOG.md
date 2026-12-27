@@ -706,3 +706,58 @@
 
 - All 95 tests pass.
 - Oxlint reports 0 warnings and 0 errors.
+
+### Session 24 — ProductCard Cart Integration (2026-12-27)
+
+#### Implemented
+
+- Connected `ProductCard` to the Zustand cart store.
+- Added an **Add to cart** button to each product card.
+- Used the `useCartStore` selector to access the `addItem` action.
+- Implemented product addition by passing `product.id` to `addItem`.
+- Reused the existing cart store logic to increment the quantity of products already in the cart.
+
+#### Tests
+
+- Followed the TDD approach: RED → GREEN.
+- Added a test verifying that the Add to cart button is rendered.
+- Added a test verifying that clicking the button adds the product to the cart.
+- Verified that the cart contains the expected `productId` and `quantity`.
+
+#### Quality
+
+- `pnpm test` — 101 tests passed across 10 test files.
+- `pnpm lint` — passed with 0 warnings and 0 errors.
+- `pnpm build` — passed.
+- `pnpm exec oxfmt --check .` — passed.
+
+**Status:** Completed.
+
+### Session 25 — Store Reliability Improvements (2026-12-27)
+
+#### Cart Persistence
+
+- Added Zustand `persist` middleware to the cart store.
+- Persisted cart items in `localStorage` using the `cart-storage` key.
+- Added tests for saving and rehydrating cart data.
+
+#### Products Store
+
+- Added request IDs to prevent outdated requests from overwriting newer state.
+- Added active AbortSignal tracking.
+- Allowed a new request to start after the previous request has been aborted.
+- Updated `saveProducts` to invalidate pending requests.
+- Added tests for request cancellation and stale request protection.
+
+#### Tests
+
+- Followed the TDD approach for stale request protection: RED → GREEN.
+- All 101 tests pass across 10 test files.
+
+#### Quality
+
+- `pnpm lint` — passed with 0 warnings and 0 errors.
+- `pnpm build` — passed.
+- `pnpm exec oxfmt --check .` — passed.
+
+**Status:** Completed.

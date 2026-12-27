@@ -27,6 +27,8 @@ beforeEach(() => {
     products: [],
     status: 'idle',
     error: null,
+    requestId: 0,
+    activeSignal: undefined,
   });
 
   vi.mocked(getProducts).mockReset();
@@ -68,6 +70,27 @@ describe('saveProducts', () => {
     useProductsStore.getState().saveProducts(mockProducts);
 
     expect(useProductsStore.getState().products).toEqual(mockProducts);
+  });
+
+  it('prevents an outdated request from overwriting saved products', async () => {
+    let resolveRequest!: (products: Product[]) => void;
+
+    const pendingRequest = new Promise<Product[]>((resolve) => {
+      resolveRequest = resolve;
+    });
+
+    vi.mocked(getProducts).mockReturnValueOnce(pendingRequest);
+
+    const loadPromise = useProductsStore.getState().loadProducts();
+
+    useProductsStore.getState().saveProducts(mockProducts);
+
+    resolveRequest([]);
+
+    await loadPromise;
+
+    expect(useProductsStore.getState().products).toEqual(mockProducts);
+    expect(useProductsStore.getState().status).toBe('success');
   });
 });
 
@@ -156,6 +179,33 @@ describe('loadProducts: request cancellation', () => {
 
     expect(state.status).toBe('idle');
     expect(state.error).toBeNull();
+  });
+
+  it('starts a new request after the previous request is aborted', async () => {
+    let rejectFirstRequest!: (error: DOMException) => void;
+
+    const firstRequest = new Promise<Product[]>((_, reject) => {
+      rejectFirstRequest = reject;
+    });
+
+    vi.mocked(getProducts).mockReturnValueOnce(firstRequest).mockResolvedValueOnce(mockProducts);
+
+    const firstController = new AbortController();
+
+    const firstLoad = useProductsStore.getState().loadProducts(firstController.signal);
+
+    firstController.abort();
+    rejectFirstRequest(new DOMException('Aborted', 'AbortError'));
+
+    const secondController = new AbortController();
+
+    const secondLoad = useProductsStore.getState().loadProducts(secondController.signal);
+
+    await Promise.all([firstLoad, secondLoad]);
+
+    expect(getProducts).toHaveBeenCalledTimes(2);
+    expect(useProductsStore.getState().products).toEqual(mockProducts);
+    expect(useProductsStore.getState().status).toBe('success');
   });
 
   it('passes AbortSignal to getProducts', async () => {

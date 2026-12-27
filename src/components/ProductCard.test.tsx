@@ -1,6 +1,7 @@
-import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { fireEvent, render, screen } from '@testing-library/react';
+import { beforeEach, describe, expect, it } from 'vitest';
 import type { Product } from '../types/product';
+import { useCartStore } from '../store/cartStore';
 
 const mockProduct: Product = {
   id: 1,
@@ -14,6 +15,11 @@ const mockProduct: Product = {
     count: 120,
   },
 };
+
+beforeEach(() => {
+  localStorage.clear();
+  useCartStore.setState({ items: [] });
+});
 
 describe('ProductCard', () => {
   it('renders the product title', async () => {
@@ -41,5 +47,23 @@ describe('ProductCard', () => {
     render(<ProductCard product={mockProduct} />);
 
     expect(screen.getByText('$109.95')).toBeInTheDocument();
+  });
+
+  it('renders an Add to cart button', async () => {
+    const { ProductCard } = await import('./ProductCard');
+
+    render(<ProductCard product={mockProduct} />);
+
+    expect(screen.getByRole('button', { name: 'Add to cart' })).toBeInTheDocument();
+  });
+
+  it('adds the product to the cart when the button is clicked', async () => {
+    const { ProductCard } = await import('./ProductCard');
+
+    render(<ProductCard product={mockProduct} />);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Add to cart' }));
+
+    expect(useCartStore.getState().items).toEqual([{ productId: 1, quantity: 1 }]);
   });
 });

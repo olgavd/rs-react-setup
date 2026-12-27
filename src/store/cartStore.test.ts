@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { useCartStore } from './cartStore';
 
 function resetCartStore() {
+  localStorage.clear();
   useCartStore.setState({ items: [] });
 }
 
@@ -63,5 +64,34 @@ describe('cartStore - updating products', () => {
     useCartStore.getState().clearCart();
 
     expect(useCartStore.getState().items).toEqual([]);
+  });
+});
+
+describe('cartStore - persistence', () => {
+  beforeEach(resetCartStore);
+
+  it('saves cart items to localStorage after adding a product', () => {
+    useCartStore.getState().addItem(1);
+
+    const storedCart = localStorage.getItem('cart-storage');
+
+    expect(storedCart).not.toBeNull();
+    expect(JSON.parse(storedCart!).state.items).toEqual([{ productId: 1, quantity: 1 }]);
+  });
+
+  it('restores cart items from localStorage', () => {
+    localStorage.setItem(
+      'cart-storage',
+      JSON.stringify({
+        state: {
+          items: [{ productId: 1, quantity: 3 }],
+        },
+        version: 0,
+      }),
+    );
+
+    useCartStore.persist.rehydrate();
+
+    expect(useCartStore.getState().items).toEqual([{ productId: 1, quantity: 3 }]);
   });
 });
