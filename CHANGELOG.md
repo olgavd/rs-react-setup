@@ -558,3 +558,23 @@
 - Resolved VS Code TypeScript language service compatibility with TypeScript 7.0.2.
 
 **Status:** Completed.
+
+### Session 18 — ProductList Component (2026-12-27)
+
+**Implemented:**
+
+- Added `ProductList` component to display products from the Zustand store.
+- Connected the component to the products store using a selector.
+- Rendered each product using the reusable `ProductCard` component.
+- Added an empty-state message when no products are available.
+- Added unit tests covering product rendering and the empty state.
+
+**Testing:**
+
+- Followed the TDD approach: RED → GREEN.
+- `pnpm test` — 72 tests passed across 7 test files.
+- `pnpm lint` — passed with 0 warnings and 0 errors.
+- `pnpm exec oxfmt --check .` — passed.
+- `pnpm build` — passed.
+
+**Status:** Completed.
