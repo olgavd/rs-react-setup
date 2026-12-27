@@ -502,3 +502,20 @@
 - `pnpm test` — 64 tests passed across 5 test files.
 
 **Status:** Completed.
+
+### Session 15 — Store Request Cancellation Support (2026-12-27)
+
+**Implemented:**
+
+- Updated `loadProducts()` to accept an optional `AbortSignal`.
+- Passed the signal from the products store to `getProducts()`.
+- Added a unit test verifying that the store forwards the signal to the API.
+
+**Validation:**
+
+- `pnpm test` — 65 tests passed across 5 test files.
+- `pnpm lint` — passed with 0 warnings and 0 errors.
+- `pnpm exec oxfmt --check .` — passed.
+- `pnpm build` — passed.
+
+**Status:** Completed.

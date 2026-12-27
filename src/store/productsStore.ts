@@ -7,7 +7,7 @@ type ProductsState = {
   status: 'idle' | 'loading' | 'success' | 'error';
   error: string | null;
   saveProducts: (products: Product[]) => void;
-  loadProducts: () => Promise<void>;
+  loadProducts: (signal?: AbortSignal) => Promise<void>;
 };
 
 export const useProductsStore = create<ProductsState>((set, get) => ({
@@ -22,7 +22,7 @@ export const useProductsStore = create<ProductsState>((set, get) => ({
       error: null,
     }),
 
-  loadProducts: async () => {
+  loadProducts: async (signal) => {
     const { status } = get();
 
     if (status === 'loading') {
@@ -35,7 +35,7 @@ export const useProductsStore = create<ProductsState>((set, get) => ({
     });
 
     try {
-      const products = await getProducts();
+      const products = await getProducts(signal);
 
       set({
         products,

@@ -157,4 +157,14 @@ describe('loadProducts: request cancellation', () => {
     expect(state.status).toBe('idle');
     expect(state.error).toBeNull();
   });
+
+  it('passes AbortSignal to getProducts', async () => {
+    const controller = new AbortController();
+
+    vi.mocked(getProducts).mockResolvedValue(mockProducts);
+
+    await useProductsStore.getState().loadProducts(controller.signal);
+
+    expect(getProducts).toHaveBeenCalledWith(controller.signal);
+  });
 });
