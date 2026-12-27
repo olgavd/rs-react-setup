@@ -644,3 +644,24 @@
 **Status:** Completed.
 
 **Status:** Implementation completed; code quality checks require final cleanup.
+
+### Session 21 — Cart Selectors (2026-12-27)
+
+**Implemented:**
+
+- Added `src/store/cartSelectors.ts` with derived cart selectors.
+- Added `selectCartItemCount` to calculate the total quantity of products in the cart.
+- Added `selectCartUniqueItemCount` to count distinct cart items.
+- Added `selectCartTotal` to calculate the total cart price using product prices and quantities.
+- Used derived values instead of duplicating calculated data in the Zustand store.
+- Added unit tests in `src/store/cartSelectors.test.ts`.
+
+**Testing:**
+
+- Followed the TDD approach: RED → GREEN.
+- `pnpm test` — 86 tests passed across 9 test files.
+- `pnpm lint` — passed.
+- `pnpm build` — passed.
+- `pnpm exec oxfmt --check .` — passed.
+
+**Status:** Completed.
