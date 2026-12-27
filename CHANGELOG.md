@@ -519,3 +519,21 @@
 - `pnpm build` — passed.
 
 **Status:** Completed.
+
+### Session 16 — App Product Loading Lifecycle (2026-12-27)
+
+**Implemented:**
+
+- Connected the products store to the App component.
+- Added product loading on App mount.
+- Added request cancellation on App unmount using AbortController.
+- Added tests for loading products on mount and aborting the request on unmount.
+
+**Validation:**
+
+- `pnpm test` — 67 tests passed across 5 test files.
+- `pnpm lint` — passed with 0 warnings and 0 errors.
+- `pnpm exec oxfmt --check .` — passed.
+- `pnpm build` — passed.
+
+**Status:** Completed.

@@ -23,7 +23,7 @@
     "noUncheckedSideEffectImports": true,
 
     /* Types available in tests + Vite config */
-    "types": ["vite/client", "vitest/globals", "@testing-library/jest-dom"]
+    "types": ["vite/client", "vitest/globals", "@testing-library/jest-dom/vitest"]
   },
   "include": ["src", "vitest.setup.ts", "vite.config.ts"]
 }
