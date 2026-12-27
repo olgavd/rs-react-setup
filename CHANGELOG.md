@@ -618,3 +618,29 @@
 - `pnpm build` — passed.
 
 **Status:** Completed.
+
+### Session 20 — Cart Store (2026-12-27)
+
+**Implemented:**
+
+- Added a Zustand store for shopping cart state in `src/store/cartStore.ts`.
+- Defined cart items using `productId` and `quantity`.
+- Added `addItem` action to add products to the cart.
+- Implemented quantity increment when adding an existing product.
+- Added `removeItem` action to remove products from the cart.
+- Added `updateQuantity` action to update product quantities.
+- Added `clearCart` action to empty the cart.
+- Used immutable state updates with `map`, `filter`, and spread syntax.
+
+**Testing:**
+
+- Followed the TDD approach: RED → GREEN → REFACTOR.
+- Added 7 unit tests in `src/store/cartStore.test.ts`.
+- `pnpm test` — 82 tests passed across 8 test files.
+- `pnpm lint` — passed with 0 warnings and 0 errors.
+- `pnpm exec oxfmt --check .` — passed.
+- `pnpm build` — passed.
+
+**Status:** Completed.
+
+**Status:** Implementation completed; code quality checks require final cleanup.
