@@ -537,3 +537,24 @@
 - `pnpm build` — passed.
 
 **Status:** Completed.
+
+### Session 17 — ProductCard Component (2026-12-27)
+
+**Implemented:**
+
+- Added `ProductCard` component to display product information.
+- Added product image with accessible alt text.
+- Added product title and formatted price.
+- Added unit tests for product title, image, and price rendering.
+
+**Validation:**
+
+- `pnpm test` — 70 tests passed across 6 test files.
+- `pnpm lint` — passed with 0 warnings and 0 errors.
+- `pnpm build` — passed.
+
+**Additional:**
+
+- Resolved VS Code TypeScript language service compatibility with TypeScript 7.0.2.
+
+**Status:** Completed.
