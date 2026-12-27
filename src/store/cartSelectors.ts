@@ -12,10 +12,10 @@ export function selectCartUniqueItemCount(state: CartState): number {
 }
 
 export function selectCartTotal(
-  state: CartState,
+  items: { productId: number; quantity: number }[],
   products: Pick<Product, 'id' | 'price'>[],
 ): number {
-  return state.items.reduce((total, item) => {
+  return items.reduce((total, item) => {
     const product = products.find(({ id }) => id === item.productId);
 
     return total + (product ? product.price * item.quantity : 0);

@@ -14,7 +14,7 @@ describe('cart selectors - item counts', () => {
 
     expect(selectCartItemCount(state)).toBe(0);
     expect(selectCartUniqueItemCount(state)).toBe(0);
-    expect(selectCartTotal(state, [])).toBe(0);
+    expect(selectCartTotal([], [])).toBe(0);
   });
 
   it('calculates the total quantity of products', () => {
@@ -56,6 +56,6 @@ describe('cart selectors - total price', () => {
       { id: 2, price: 15 },
     ];
 
-    expect(selectCartTotal(useCartStore.getState(), products)).toBe(65);
+    expect(selectCartTotal(useCartStore.getState().items, products)).toBe(65);
   });
 });

@@ -665,3 +665,28 @@
 - `pnpm exec oxfmt --check .` — passed.
 
 **Status:** Completed.
+
+### Session 22 — Cart UI and Component Tests (2026-12-27)
+
+#### Added
+
+- Implemented `Cart` component to display cart contents and the total price.
+- Added `CartItem` component to display individual products in the cart.
+- Added quantity controls for increasing and decreasing product quantities.
+- Added the ability to remove products from the cart.
+- Added an empty cart state.
+
+#### Tests
+
+- Added tests for empty cart rendering.
+- Added tests for displaying cart products and calculating the total price.
+- Added tests for cart control buttons.
+- Refactored cart tests into smaller test groups.
+- Added a shared store reset helper for test isolation.
+
+#### Quality
+
+- Applied Oxfmt formatting.
+- Resolved Oxlint warnings.
+- Verified all 91 tests pass.
+- Verified lint reports 0 warnings and 0 errors.
