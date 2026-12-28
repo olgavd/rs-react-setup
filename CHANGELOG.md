@@ -1649,3 +1649,17 @@
   - Keeps `CartItem` concise.
   - Separates quantity management from product presentation.
 - **Status:** Completed.
+
+### Session 103 — Deployment Strategy
+
+- **Options considered:**
+  - GitHub Pages with manual deployment.
+  - GitHub Pages with automated deployment through GitHub Actions.
+- **Selected:** GitHub Pages with manual deployment.
+- **Decision and justification:**
+  - Uses the existing GitHub repository infrastructure.
+  - Keeps deployment simple without adding another GitHub Actions workflow.
+  - Allows publishing the production build directly through GitHub Pages settings.
+- **Deployment method:** Manual deployment.
+- **Base path:** `/rs-react-setup/`.
+- **Status:** Decision recorded; implementation pending.
