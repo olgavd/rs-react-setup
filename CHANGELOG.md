@@ -49,3 +49,10 @@
 
 - **RS School React Course Link**: Updated the external link to the RS School React course on the About page.
   - **Justification**: Ensures users can navigate directly to the correct React course page from the About section.
+
+## [Unreleased] - 2026-12-28
+
+### Refactored
+
+- **Catalog Page Decomposition (`src/hooks/useCatalogParams.ts`, `src/hooks/useCharactersList.ts`, `src/components/CharacterCard.tsx`, `src/pages/CharactersListSection.tsx`, `src/pages/CharactersPage.tsx`):** Split the monolithic `CharactersPage` component into focused, single-responsibility modules separating URL parameter synchronization, `AbortController`-managed data fetching, list state rendering, and individual character card presentation.
+  - **Justification**: Improves code readability, maintainability, and adherence to linter function/file size limits while keeping each layer independently testable without altering existing routing or UI behavior.
