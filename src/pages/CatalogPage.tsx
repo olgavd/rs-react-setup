@@ -16,7 +16,7 @@ export function CatalogPage() {
   }, [loadProducts]);
 
   return (
-    <main>
+    <main className="container">
       <h1>Mini-shop</h1>
       <ProductList />
     </main>

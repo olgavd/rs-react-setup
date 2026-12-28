@@ -32,7 +32,7 @@ describe('App', () => {
     renderApp();
 
     expect(screen.getByRole('navigation', { name: 'Main navigation' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Каталог' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Catalog' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Cart, 0 items' })).toBeInTheDocument();
   });
 
@@ -54,7 +54,7 @@ describe('App', () => {
     renderApp();
 
     fireEvent.click(screen.getByRole('link', { name: 'Cart, 0 items' }));
-    fireEvent.click(screen.getByRole('link', { name: 'Каталог' }));
+    fireEvent.click(screen.getByRole('link', { name: 'Catalog' }));
 
     expect(screen.getByRole('heading', { name: 'Catalog page' })).toBeInTheDocument();
   });

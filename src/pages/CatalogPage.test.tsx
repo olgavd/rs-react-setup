@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { CatalogPage } from './CatalogPage';
 import { useProductsStore } from '../store/productsStore';
@@ -8,82 +8,89 @@ const originalLoadProducts = useProductsStore.getState().loadProducts;
 
 const mockProduct: Product = {
   id: 1,
-  title: 'Fjallraven Backpack',
-  price: 109.95,
-  description: 'A practical backpack',
-  category: "men's clothing",
-  image: 'https://example.com/backpack.jpg',
+  title: 'Test Product',
+  price: 29.99,
+  description: 'Test description',
+  category: 'electronics',
+  image: 'https://example.com/product.jpg',
   rating: {
-    rate: 3.9,
-    count: 120,
+    rate: 4.5,
+    count: 10,
   },
 };
 
-function resetProductsStore() {
+beforeEach(() => {
   useProductsStore.setState({
     products: [],
     status: 'idle',
     error: null,
+    requestId: 0,
+    activeSignal: undefined,
     loadProducts: originalLoadProducts,
   });
-}
+});
 
-function verifyRequestCancellation() {
-  let requestSignal: AbortSignal | undefined;
+afterEach(() => {
+  vi.restoreAllMocks();
+});
 
-  const loadProducts = vi.fn((signal?: AbortSignal) => {
-    requestSignal = signal;
-    return Promise.resolve();
-  });
-
-  useProductsStore.setState({ loadProducts });
-
-  const { unmount } = render(<CatalogPage />);
-
-  expect(requestSignal).toBeInstanceOf(AbortSignal);
-
-  unmount();
-
-  expect(requestSignal?.aborted).toBe(true);
-}
-
-describe('CatalogPage', () => {
-  beforeEach(() => {
-    resetProductsStore();
-  });
-
-  afterEach(() => {
-    vi.restoreAllMocks();
-  });
-
-  it('renders the starting heading', () => {
+describe('CatalogPage rendering', () => {
+  it('renders the page heading', () => {
     render(<CatalogPage />);
 
-    expect(screen.getByRole('heading', { name: /mini-shop/iu })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Mini-shop' })).toBeInTheDocument();
   });
 
-  it('loads products when mounted', () => {
-    const loadProducts = vi.fn();
+  it('renders loaded products', async () => {
+    const loadProducts = vi.fn(() => {
+      useProductsStore.setState({
+        products: [mockProduct],
+        status: 'success',
+      });
+
+      return Promise.resolve();
+    });
 
     useProductsStore.setState({ loadProducts });
 
     render(<CatalogPage />);
 
-    expect(loadProducts).toHaveBeenCalledTimes(1);
+    expect(await screen.findByRole('heading', { name: 'Test Product' })).toBeInTheDocument();
   });
+});
 
-  it('aborts the products request when unmounted', () => {
-    verifyRequestCancellation();
-  });
+describe('CatalogPage data loading', () => {
+  it('loads products when the page mounts', async () => {
+    const loadProducts = vi.fn(() => Promise.resolve());
 
-  it('renders the product list', () => {
-    useProductsStore.setState({
-      products: [mockProduct],
-      loadProducts: vi.fn(),
-    });
+    useProductsStore.setState({ loadProducts });
 
     render(<CatalogPage />);
 
-    expect(screen.getByRole('heading', { name: 'Fjallraven Backpack' })).toBeInTheDocument();
+    await waitFor(() => {
+      expect(loadProducts).toHaveBeenCalledOnce();
+      expect(loadProducts).toHaveBeenCalledWith(expect.any(AbortSignal));
+    });
+  });
+
+  it('aborts the request when the page unmounts', async () => {
+    let receivedSignal: AbortSignal | undefined;
+
+    const loadProducts = vi.fn((signal?: AbortSignal) => {
+      receivedSignal = signal;
+      return Promise.resolve();
+    });
+
+    useProductsStore.setState({ loadProducts });
+
+    const { unmount } = render(<CatalogPage />);
+
+    await waitFor(() => {
+      expect(receivedSignal).toBeDefined();
+    });
+
+    unmount();
+
+    expect(receivedSignal?.aborted).toBe(true);
   });
 });

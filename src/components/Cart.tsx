@@ -9,7 +9,7 @@ export function Cart() {
   const total = selectCartTotal(items, products);
 
   return (
-    <section aria-label="Shopping cart">
+    <section className="cart" aria-label="Shopping cart">
       <h2>Shopping cart</h2>
 
       {items.length === 0 ? (

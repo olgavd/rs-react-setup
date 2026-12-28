@@ -19,7 +19,7 @@ export function ProductList() {
   }
 
   return (
-    <section aria-label="Product list">
+    <section className="product-grid" aria-label="Product list">
       {products.map((product) => (
         <ProductCard key={product.id} product={product} />
       ))}

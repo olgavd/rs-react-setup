@@ -5,6 +5,7 @@ export function ThemeToggle() {
 
   return (
     <button
+      className="theme-toggle"
       type="button"
       onClick={toggleTheme}
       aria-label={theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'}

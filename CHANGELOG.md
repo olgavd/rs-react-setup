@@ -1571,3 +1571,77 @@
   - Makes App tests focused on routing and navigation.
   - Improves test organization and maintainability.
 - **Status:** Decision recorded; implementation pending.
+
+### Session 95 — CSS Organization
+
+- **Options considered:**
+  - A: Regular CSS with shared stylesheets and CSS variables.
+  - B: CSS Modules with component-scoped styles.
+- **Selected:** A — Regular CSS.
+- **Decision and justification:**
+  - Keeps styling simple for a small application.
+  - CSS variables support consistent colors and spacing.
+  - Makes light and dark themes easier to maintain.
+- **Status:** Decision recorded; implementation pending.
+
+### Session 96 — Shared Content Container
+
+- **Options considered:**
+  - A: One shared container for navigation, catalog, and cart.
+  - B: Separate container widths for navigation and page content.
+- **Selected:** A — One shared container.
+- **Decision and justification:**
+  - Aligns navigation and page content along the same edges.
+  - Creates a consistent layout across the application.
+  - Simplifies responsive styling.
+- **Status:** Decision recorded; implementation pending.
+
+### Session 97 — Navigation Layout
+
+- **Options considered:**
+  - A: Logo on the left, cart and theme toggle on the right.
+  - B: Catalog link on the left, cart and theme toggle on the right.
+- **Selected:** B — Catalog link on the left; cart and theme toggle on the right.
+- **Decision and justification:**
+  - Keeps navigation minimal and focused on shopping.
+  - Provides direct access to the catalog and cart.
+  - Avoids an unnecessary logo element.
+- **Status:** Decision recorded; implementation pending.
+
+### Session 98 — Theme Toggle Styling
+
+- **Options considered:**
+  - A: Keep Unicode sun and moon symbols.
+  - B: Replace symbols with SVG icons.
+- **Selected:** A — Keep Unicode symbols.
+- **Decision and justification:**
+  - Avoids additional implementation complexity.
+  - Reuses the existing theme toggle logic.
+  - Requires only a CSS class for styling.
+- **Status:** Decision recorded; implementation pending.
+
+### Session 99 — Product Card Styling
+
+- **Options considered:**
+  - A: Minimal cards with a border and no shadow.
+  - B: Cards with a border and a subtle hover shadow.
+- **Selected:** B — Cards with a subtle hover shadow.
+- **Decision and justification:**
+  - Adds visual depth to product cards.
+  - Highlights cards during interaction.
+  - Keeps the overall design clean and restrained.
+- **Status:** Decision recorded; implementation pending.
+
+  ### Session 100 — Product Image Background in Dark Theme
+
+- **Selected:** Keep product image backgrounds white in both themes.
+- **Decision and justification:**
+  - Preserves the original appearance and colors of product images.
+  - Maintains consistent image presentation across themes.
+- **Status:** Decision recorded; implementation pending.
+
+### Session 102 — Cart Item Quantity Component
+
+- **Decision:** Extract cart quantity controls into a separate `CartItemQuantity` component.
+- **Rationale:** Keep `CartItem` concise and separate quantity management from product presentation.
+- **Status:** Decision recorded; implementation pending.
