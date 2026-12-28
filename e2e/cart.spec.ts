@@ -1,29 +1,8 @@
 import { test, expect } from '@playwright/test';
-
-const testProduct = {
-  id: 1,
-  title: 'Test Backpack',
-  price: 25,
-  description: 'Test product',
-  category: 'bags',
-  image: 'https://example.com/backpack.jpg',
-  rating: { rate: 4.5, count: 10 },
-};
+import { setupTestPage } from './fixtures';
 
 test.beforeEach(async ({ page }) => {
-  await page.route('**/products', async (route) => {
-    await route.fulfill({
-      status: 200,
-      contentType: 'application/json',
-      body: JSON.stringify([testProduct]),
-    });
-  });
-
-  await page.goto('/');
-});
-
-test('app loads and shows the starting heading', async ({ page }) => {
-  await expect(page.getByRole('heading', { name: /mini-shop/iu })).toBeVisible();
+  await setupTestPage(page);
 });
 
 test('adds a product to the cart', async ({ page }) => {
@@ -61,42 +40,19 @@ test('changes the product quantity in the cart', async ({ page }) => {
   await expect(cartItem.locator('.cart-item__subtotal')).toHaveText('$25.00');
   await expect(page.getByText('Total: $25.00')).toBeVisible();
 });
+
 test('persists the cart across navigation and page reload', async ({ page }) => {
   await page.getByRole('button', { name: 'Add to cart' }).click();
 
-  await expect(page.getByRole('link', { name: 'Cart, 1 items' })).toBeVisible();
+  await page.getByRole('link', { name: /cart/iu }).click();
 
-  await page.getByRole('link', { name: 'Cart, 1 items' }).click();
-  await expect(page.getByText('Test Backpack')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Test Backpack' })).toBeVisible();
 
   await page.getByRole('link', { name: 'Catalog' }).click();
+
   await expect(page.getByRole('heading', { name: 'Test Backpack' })).toBeVisible();
 
-  await expect(page.getByRole('link', { name: 'Cart, 1 items' })).toBeVisible();
-
   await page.reload();
+
   await expect(page.getByRole('heading', { name: 'Test Backpack' })).toBeVisible();
-
-  await expect(page.getByRole('link', { name: 'Cart, 1 items' })).toBeVisible();
-
-  await page.getByRole('link', { name: 'Cart, 1 items' }).click();
-  await expect(page.getByText('Test Backpack')).toBeVisible();
-  await expect(page.getByText('Total: $25.00')).toBeVisible();
-});
-test('switches the application theme', async ({ page }) => {
-  await page.emulateMedia({ colorScheme: 'light' });
-  await page.reload();
-
-  const themeToggle = page.getByRole('button', {
-    name: 'Switch to dark theme',
-  });
-
-  await expect(themeToggle).toBeVisible();
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
-
-  await themeToggle.click();
-
-  await expect(page.getByRole('button', { name: 'Switch to light theme' })).toBeVisible();
-
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
 });

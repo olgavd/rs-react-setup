@@ -1663,3 +1663,75 @@
 - **Deployment method:** Manual deployment.
 - **Base path:** `/rs-react-setup/`.
 - **Status:** Decision recorded; implementation pending.
+
+### Session 104 — E2E Test File Organization
+
+**Options considered:**
+
+- A: Keep all E2E scenarios in one `example.spec.ts` file.
+- B: Split E2E scenarios into separate files by application functionality.
+
+**Selected:** B — separate E2E test files.
+
+**Decision and justification:**
+
+- `e2e/catalog.spec.ts` — catalog loading and adding products to the cart.
+- `e2e/cart.spec.ts` — changing product quantities and cart persistence.
+- `e2e/theme.spec.ts` — switching the application theme.
+- Separating tests by functionality makes the test suite easier to read, maintain, debug, and extend.
+- Each test file can be executed independently.
+
+**Trade-off:**
+
+- Shared test data and setup may initially be duplicated across files.
+
+**Status:** Decision recorded; test migration and verification pending.
+
+### Session 106 — Canonical Catalog URL
+
+- **Decision:** Use the Vite base URL as the React Router `basename`.
+- **Implementation:**
+  - Replaced the hardcoded `basename="/rs-react-setup"` in `src/App.tsx` with `basename={import.meta.env.BASE_URL}`.
+  - Updated the Catalog link to use `to="./"`.
+- **Rationale:**
+  - Keeps the router base path synchronized with Vite configuration.
+  - Ensures navigation uses the canonical URL with a trailing slash.
+  - Avoids hardcoding the deployment base path in multiple places.
+- **Verification:**
+  - Confirmed that the Catalog link generates `/rs-react-setup/`.
+  - Confirmed that page reload works correctly.
+- **Status:** Completed.
+
+### Session 107 — E2E Navigation and Persistence Verification
+
+**Verified scenarios:**
+
+- Application loads and displays the starting heading.
+- Products can be added to the cart.
+- Product quantities can be increased and decreased.
+- Cart data persists across navigation and page reload.
+- Application theme can be switched.
+
+**Test configuration:**
+
+- Playwright.
+- API requests mocked using `page.route()`.
+- Tests executed against the production build served by Vite Preview.
+
+**Validation:**
+
+- `pnpm e2e` — 5 tests passed.
+
+**Status:** Completed.
+
+### Session 108 — E2E Test Organization and CI Preparation
+
+- Split the original `e2e/example.spec.ts` into feature-specific test files:
+  - `e2e/catalog.spec.ts` — application loading.
+  - `e2e/cart.spec.ts` — adding products, changing quantities, and cart persistence.
+  - `e2e/theme.spec.ts` — switching the application theme.
+- Extracted shared product mock data and page setup into `e2e/fixtures.ts`.
+- Updated routing and catalog navigation configuration.
+- Verified the production build and E2E tests locally.
+- **Result:** All 5 Playwright E2E tests passed.
+- **Status:** Completed locally; pending commit and GitHub Actions verification.

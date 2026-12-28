@@ -9,7 +9,7 @@ export function Navbar() {
   return (
     <header className="navbar">
       <nav className="container navbar__content" aria-label="Main navigation">
-        <Link className="navbar__catalog" to="/">
+        <Link className="navbar__catalog" to="./">
           Catalog
         </Link>
 
