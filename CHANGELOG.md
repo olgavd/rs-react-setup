@@ -761,3 +761,777 @@
 - `pnpm exec oxfmt --check .` — passed.
 
 **Status:** Completed.
+
+### Session 26 — Product Catalog Layout
+
+- **Options considered:**
+  - Grid layout.
+  - Vertical list layout.
+- **Selected:** Vertical list layout.
+- **Decision and justification:**
+  - The vertical list looks more visually appealing.
+- **Status:** Decision recorded; implementation pending.
+
+### Session 27 — Product Card Design
+
+- **Options considered:**
+  - Compact horizontal card.
+  - Spacious horizontal card.
+- **Selected:** Spacious horizontal card.
+- **Decision and justification:**
+- The overall appearance is cleaner and more balanced.
+- More whitespace creates a less cluttered interface.
+- **Status:** Decision recorded; implementation pending.
+
+### Session 28 — Color Palette
+
+- **Options considered:**
+  - Warm neutral palette: cream background, white cards, dark text, sand accents.
+  - Cool minimalist palette: light gray background, white cards, navy text, blue accents.
+- **Selected:** Warm neutral palette.
+- **Decision and justification:**
+  - Creates a cozy and calm atmosphere.
+  - Soft colors make the interface visually comfortable.
+  - The overall appearance feels balanced and welcoming.
+- **Status:** Decision recorded; implementation pending.
+
+### Session 29 — Styling Architecture
+
+- **Options considered:**
+  - CSS Modules: component-scoped styles in separate files.
+  - Single global CSS file: all styles in one place.
+- **Selected:** CSS Modules.
+- **Decision and justification:**
+  - Keeps styles isolated between components.
+  - Makes the project easier to maintain.
+  - Keeps component styles organized close to their components.
+- **Status:** Decision recorded; implementation pending.
+
+### Session 30 — Page Layout Width
+
+- **Options considered:**
+  - Centered layout with limited content width.
+  - Wide layout using most of the viewport.
+- **Selected:** Wide layout.
+- **Decision and justification:**
+  - Uses the available screen width more effectively.
+  - Reduces empty space on the sides.
+- **Status:** Decision recorded; implementation pending.
+
+### Session 31 — Page Structure
+
+- **Options considered:**
+  - Top navigation bar with store title, theme switch, and cart.
+  - Sidebar layout with controls and cart on the left.
+- **Selected:** Top navigation bar.
+- **Decision and justification:**
+  - Feels more familiar to users.
+  - Keeps the page structure simple.
+  - Makes navigation more convenient.
+- **Status:** Decision recorded; implementation pending.
+
+### Session 32 — Product List Presentation
+
+- **Options considered:**
+  - Vertical list with horizontal product rows.
+  - Grid of product cards in multiple columns.
+- **Selected:** Grid of product cards.
+- **Decision and justification:**
+  - Allows users to see more products at the same time.
+- **Status:** Decision recorded; implementation pending.
+
+### Session 33 — Product Grid Columns
+
+- **Options considered:**
+  - 2 columns with larger product cards.
+  - 4 columns with more compact product cards.
+- **Selected:** 4 columns.
+- **Decision and justification:**
+  - Makes better use of the wide catalog area.
+  - Allows users to see more products at once.
+- **Status:** Decision recorded; implementation pending.
+
+### Session 34 — Responsive Product Grid
+
+- **Options considered:**
+  - Desktop: 4 columns; tablet: 2; mobile: 1.
+  - Desktop: 4 columns; tablet: 3; mobile: 2.
+- **Selected:** 4 / 2 / 1 columns for desktop, tablet, and mobile.
+- **Decision and justification:**
+  - Keeps product cards large enough to view comfortably on smaller screens.
+- **Status:** Decision recorded; implementation pending.
+
+### Session 35 — Product Image Presentation
+
+- **Options considered:**
+  - Large product image occupying a prominent part of the card.
+  - Compact product image with more space for text.
+- **Selected:** Large product image.
+- **Decision and justification:**
+  - Makes products more noticeable.
+  - Makes product cards more attractive.
+  - Helps users choose products by their images.
+- **Status:** Decision recorded; implementation pending.
+
+### Session 36 — Product Image Fit
+
+- **Options considered:**
+  - `object-fit: contain`: show the entire product image.
+  - `object-fit: cover`: fill the image area, potentially cropping the product.
+- **Selected:** `object-fit: contain`.
+- **Decision and justification:**
+  - Ensures the entire product is visible without cropping.
+  - Helps users examine product details.
+- **Status:** Decision recorded; implementation pending.
+
+### Session 37 — Product Card Information
+
+- **Options considered:**
+  - Basic: title, price, and Add to cart button.
+  - Extended: title, price, rating, description, and Add to cart button.
+- **Selected:** Extended product information.
+- **Decision and justification:**
+  - Provides more useful information directly on product cards.
+  - Helps users compare products and make decisions.
+- **Status:** Decision recorded; implementation pending.
+
+### Session 38 — Product Rating Display
+
+- **Options considered:**
+  - Stars and numeric rating (e.g. 4.5 / 5).
+  - Numeric rating only (e.g. 4.5).
+- **Selected:** Stars and numeric rating.
+- **Decision and justification:**
+  - Makes product ratings easier to recognize visually.
+  - Provides the exact rating value alongside the stars.
+- **Status:** Decision recorded; implementation pending.
+
+### Session 39 — Product Description Length
+
+- **Options considered:**
+  - Short description: one or two sentences.
+  - Detailed description: several sentences.
+- **Selected:** Short product description.
+- **Decision and justification:**
+  - Keeps product cards clean and readable.
+  - Helps users browse and compare products quickly.
+- **Status:** Decision recorded; implementation pending.
+
+### Session 40 — Add to Cart Button Style
+
+- **Options considered:**
+  - Filled button with contrasting background.
+  - Outlined button with transparent background.
+- **Selected:** Outlined button.
+- **Decision and justification:**
+  - Creates a subtle and clean appearance.
+  - Can be adapted to both light and dark themes.
+- **Status:** Decision recorded; implementation pending.
+
+### Session 41 — Product Card Background
+
+- **Options considered:**
+  - Contrasting card background.
+  - Soft card background close to the page background.
+- **Selected:** Soft card background.
+- **Decision and justification:**
+  - Creates a calm and minimalistic appearance.
+  - Keeps the interface visually consistent.
+  - Can be adapted to both light and dark themes.
+- **Status:** Decision recorded; implementation pending.
+
+### Session 42 — Product Card Borders
+
+- **Options considered:**
+  - No borders, using a subtle shadow.
+  - Thin borders around product cards.
+- **Selected:** No borders, subtle shadow.
+- **Decision and justification:**
+  - Creates a lighter and cleaner appearance.
+  - Maintains the minimalistic design.
+  - Works well with both light and dark themes.
+- **Status:** Decision recorded; implementation pending.
+
+### Session 43 — Product Card Hover Effect
+
+- **Options considered:**
+  - No hover effect.
+  - Subtle lift with an enhanced shadow.
+- **Selected:** Subtle lift and enhanced shadow.
+- **Decision and justification:**
+  - Makes the interface feel more interactive.
+  - Provides visual feedback when hovering over products.
+  - Keeps the animation subtle and unobtrusive.
+- **Status:** Decision recorded; implementation pending.
+
+### Session 44 — Product Card Corner Radius
+
+- **Options considered:**
+  - Slightly rounded corners.
+  - Strongly rounded corners.
+- **Selected:** Slightly rounded corners.
+- **Decision and justification:**
+  - Creates a clean and restrained appearance.
+  - Keeps the product cards looking modern and minimalistic.
+- **Status:** Decision recorded; implementation pending.
+
+### Session 45 — Product Card Spacing
+
+- **Options considered:**
+  - Compact spacing between product cards.
+  - Spacious spacing between product cards.
+- **Selected:** Compact spacing.
+- **Decision and justification:**
+  - Allows more products to fit on the screen.
+  - Makes better use of the available catalog space.
+- **Status:** Decision recorded; implementation pending.
+
+### Session 46 — Cart Access
+
+- **Options considered:**
+  - Cart page accessed from the top navigation bar.
+  - Slide-out cart drawer.
+- **Selected:** Separate cart page.
+- **Decision and justification:**
+  - Keeps navigation simple and familiar.
+  - Fits the existing React Router architecture.
+  - Provides enough space for cart items and totals.
+- **Status:** Decision recorded; implementation pending.
+
+### Session 47 — Cart Page Layout
+
+- **Options considered:**
+  - Vertical product list with total below.
+  - Product list with a side order summary.
+- **Selected:** Product list with a side order summary.
+- **Decision and justification:**
+  - Keeps the order total visible while browsing cart items.
+  - Creates a familiar e-commerce shopping experience.
+  - Can adapt to a vertical layout on smaller screens.
+- **Status:** Decision recorded; implementation pending.
+
+### Session 48 — Cart Item Presentation
+
+- **Options considered:**
+  - Compact cart item with basic information.
+  - Spacious cart item with detailed information and controls.
+- **Selected:** Spacious cart item presentation.
+- **Decision and justification:**
+  - Makes product information easier to read.
+  - Provides convenient quantity controls.
+  - Shows the total price for each cart item.
+- **Status:** Decision recorded; implementation pending.
+
+### Session 49 — Cart Quantity Controls
+
+- **Options considered:**
+  - Compact minus and plus buttons.
+  - Larger quantity control with a shared border.
+- **Selected:** Larger quantity control with a shared border.
+- **Decision and justification:**
+  - Makes quantity controls easier to use.
+  - Improves usability on mobile devices.
+  - Creates a clear and consistent interface.
+- **Status:** Decision recorded; implementation pending.
+
+### Session 50 — Empty Cart State
+
+- **Options considered:**
+  - Minimal empty cart with an icon and short message.
+  - Empty cart with an icon, message, and Continue shopping button.
+- **Selected:** Empty cart with a Continue shopping button.
+- **Decision and justification:**
+  - Clearly informs users that the cart is empty.
+  - Provides an easy way to return to the product catalog.
+  - Improves the overall shopping experience.
+- **Status:** Decision recorded; implementation pending.
+
+### Session 51 — Checkout Button Style
+
+- **Options considered:**
+  - Outlined button, consistent with Add to cart.
+  - Filled button, visually emphasizing the main cart action.
+- **Selected:** Filled Checkout button.
+- **Decision and justification:**
+  - Makes the main cart action more noticeable and easier to find.
+  - Creates a clear visual hierarchy.
+  - The button color will adapt to the active theme.
+- **Status:** Decision recorded; implementation pending.
+
+### Session 52 — Checkout Behavior
+
+- **Options considered:**
+  - Demo checkout with a success message and cart reset.
+  - Full checkout form with customer and delivery details.
+- **Selected:** Demo checkout with a success message and cart reset.
+- **Decision and justification:**
+  - Covers the basic checkout interaction without unnecessary complexity.
+  - Keeps the implementation focused on the assignment requirements.
+  - Does not require a backend order submission.
+- **Status:** Decision recorded; implementation pending.
+
+### Session 53 — Theme Switch Placement
+
+- **Options considered:**
+  - Theme switch in the top navigation bar next to the cart.
+  - Theme switch in a separate settings section.
+- **Selected:** Theme switch in the top navigation bar.
+- **Decision and justification:**
+  - Makes theme switching easy to find and access.
+  - Keeps the main controls together.
+  - Matches the required top-level theme control.
+- **Status:** Decision recorded; implementation pending.
+
+### Session 54 — Theme Switch Appearance
+
+- **Options considered:**
+  - Compact button with a sun/moon icon.
+  - Toggle with Light / Dark text labels.
+- **Selected:** Compact sun/moon icon button.
+- **Decision and justification:**
+  - Saves space in the top navigation bar.
+  - Keeps the interface clean and minimalistic.
+  - Clearly communicates the theme switching action.
+- **Status:** Decision recorded; implementation pending.
+
+### Session 55 — Theme Persistence
+
+- **Options considered:**
+  - Save the selected theme in localStorage.
+  - Always start with the light theme after reload.
+- **Selected:** Persist the selected theme in localStorage.
+- **Decision and justification:**
+  - Preserves the user's theme preference after reload.
+  - Provides a consistent experience.
+  - Uses browser storage without requiring a backend.
+- **Status:** Decision recorded; implementation pending.
+
+### Session 56 — Initial Theme
+
+- **Options considered:**
+  - Always start with the light theme.
+  - Always start with the dark theme.
+  - Detect the system color scheme.
+- **Selected:** Detect the system color scheme.
+- **Decision and justification:**
+  - Respects the user's device preferences on first visit.
+  - Provides a comfortable initial experience.
+  - A manually selected theme saved in localStorage takes priority.
+- **Status:** Decision recorded; implementation pending.
+
+### Session 57 — Theme Transition
+
+- **Options considered:**
+  - Instant theme switching without animation.
+  - Smooth color transitions between themes.
+- **Selected:** Smooth theme transitions.
+- **Decision and justification:**
+  - Makes theme switching visually pleasant.
+  - Creates a more polished user experience.
+  - Can be implemented with CSS transitions without additional libraries.
+- **Status:** Decision recorded; implementation pending.
+
+### Session 58 — Dark Theme Palette
+
+- **Options considered:**
+  - Warm dark palette with graphite background, dark gray cards, light text, and sand accents.
+  - Strict black-and-white palette.
+- **Selected:** Warm dark palette.
+- **Decision and justification:**
+  - Preserves the warm and neutral visual identity.
+  - Creates a consistent appearance across both themes.
+  - Provides a comfortable dark interface.
+- **Status:** Decision recorded; implementation pending.
+
+### Session 59 — Theme Contrast
+
+- **Options considered:**
+  - High contrast with bright white text on a dark background.
+  - Moderate contrast with soft light-gray text on a graphite background.
+- **Selected:** Moderate contrast.
+- **Decision and justification:**
+  - Complements the warm dark palette.
+  - Creates a softer visual appearance.
+  - Maintains sufficient text readability.
+- **Status:** Decision recorded; implementation pending.
+
+### Session 60 — Theme Toggle Accessibility
+
+- **Options considered:**
+  - Dynamic aria-label describing the target theme.
+  - Icon-only button without an accessible label.
+- **Selected:** Dynamic aria-label.
+- **Decision and justification:**
+  - Makes the theme toggle accessible to screen reader users.
+  - Clearly communicates the button action.
+  - Improves accessibility without changing the visual design.
+- **Status:** Decision recorded; implementation pending.
+
+### Session 61 — Navigation Structure
+
+- **Options considered:**
+  - Separate Catalog and Cart links in the top navigation.
+  - Catalog link and a dedicated cart icon with an item count.
+- **Selected:** Catalog link and cart icon with an item count.
+- **Decision and justification:**
+  - Keeps the navigation compact.
+  - Makes cart access convenient.
+  - Follows familiar e-commerce interface patterns.
+- **Status:** Decision recorded; implementation pending.
+
+### Session 62 — Cart Item Count
+
+- **Options considered:**
+  - Display the total quantity of all product units.
+  - Display the number of unique product positions.
+- **Selected:** Total quantity of all product units.
+- **Decision and justification:**
+  - Shows the actual number of items in the cart.
+  - Updates when product quantities change.
+  - Reuses the existing selectCartItemCount selector.
+- **Status:** Decision recorded; implementation pending.
+
+### Session 63 — Empty Cart Badge
+
+- **Options considered:**
+  - Hide the cart count badge when the cart is empty.
+  - Display a zero count badge.
+- **Selected:** Hide the badge when the cart is empty.
+- **Decision and justification:**
+  - Keeps the navigation interface clean.
+  - Avoids displaying unnecessary information.
+  - Shows the badge only when there are items in the cart.
+- **Status:** Decision recorded; implementation pending.
+
+### Session 64 — Cart Icon Style
+
+- **Options considered:**
+  - Outline cart icon.
+  - Filled cart icon.
+- **Selected:** Outline cart icon.
+- **Decision and justification:**
+  - Matches the minimalistic interface design.
+  - Keeps the navigation visually lightweight.
+  - Fits well with the theme toggle icon.
+- **Status:** Decision recorded; implementation pending.
+
+### Session 65 — Cart Icon Badge Position
+
+- **Options considered:**
+  - Badge in the top-right corner of the cart icon.
+  - Badge beside the cart icon.
+- **Selected:** Badge in the top-right corner of the cart icon.
+- **Decision and justification:**
+  - Keeps the navigation compact.
+  - Uses a familiar e-commerce interface pattern.
+  - Makes the cart count easy to notice.
+- **Status:** Decision recorded; implementation pending.
+
+### Session 66 — Cart Badge Shape
+
+- **Options considered:**
+  - Circular badge.
+  - Oval badge.
+- **Selected:** Circular badge.
+- **Decision and justification:**
+  - Keeps the cart indicator compact.
+  - Matches the minimalistic outline cart icon.
+  - Maintains a clean navigation design.
+- **Status:** Decision recorded; implementation pending.
+
+### Session 67 — Cart Badge Color
+
+- **Options considered:**
+  - Warm sand accent color.
+  - Neutral dark color.
+- **Selected:** Warm sand accent color (#B77955).
+- **Decision and justification:**
+  - Matches the warm neutral color palette.
+  - Makes the cart count noticeable.
+  - Keeps the navigation visually consistent.
+- **Status:** Decision recorded; implementation pending.
+
+### Session 68 — Cart Badge Text Color
+
+- **Options considered:**
+  - White text (#FFFFFF).
+  - Dark text (#2D2926).
+- **Selected:** White text (#FFFFFF).
+- **Decision and justification:**
+  - Provides clear contrast against the sand accent background.
+  - Keeps the badge number easy to read.
+  - Maintains a clean visual appearance.
+- **Status:** Decision recorded; implementation pending.
+
+### Session 69 — Cart Badge Font Weight
+
+- **Options considered:**
+  - Medium font weight.
+  - Bold font weight.
+- **Selected:** Bold font weight.
+- **Decision and justification:**
+  - Makes the cart count more noticeable.
+  - Improves readability in the small circular badge.
+  - Keeps the indicator visually clear.
+- **Status:** Decision recorded; implementation pending.
+
+### Session 70 — Cart Badge Size
+
+- **Options considered:**
+  - Small badge (20 × 20 px).
+  - Medium badge (26 × 26 px).
+- **Selected:** Medium badge (26 × 26 px).
+- **Decision and justification:**
+  - Keeps the badge compact.
+  - Makes the cart count easier to read.
+  - Maintains a balanced appearance next to the cart icon.
+- **Status:** Decision recorded; implementation pending.
+
+### Session 71 — Cart Badge Animation
+
+- **Options considered:**
+  - No animation.
+  - Subtle scale animation when the count changes.
+- **Selected:** No animation.
+- **Decision and justification:**
+  - Keeps the interface calm and minimalistic.
+  - Avoids unnecessary visual movement.
+  - Updates the cart count immediately.
+- **Status:** Decision recorded; implementation pending.
+
+### Session 72 — Navigation Bar Position
+
+- **Options considered:**
+  - Sticky navigation bar.
+  - Static navigation bar.
+- **Selected:** Sticky navigation bar.
+- **Decision and justification:**
+  - Keeps navigation accessible while scrolling.
+  - Makes the cart and theme switch always available.
+  - Improves convenience when browsing the catalog.
+- **Status:** Decision recorded; implementation pending.
+
+### Session 73 — Navigation Bar Height
+
+- **Options considered:**
+  - Compact navigation bar (56 px).
+  - Spacious navigation bar (72 px).
+- **Selected:** Spacious navigation bar (72 px).
+- **Decision and justification:**
+  - Provides more breathing room for navigation elements.
+  - Creates a balanced appearance with spacious product cards.
+  - Improves visual hierarchy.
+- **Status:** Decision recorded; implementation pending.
+
+### Session 74 — Navigation Bar Background
+
+- **Options considered:**
+  - White background.
+  - Cream background (#F5F0E8).
+- **Selected:** Cream background (#F5F0E8).
+- **Decision and justification:**
+  - Matches the warm neutral color palette.
+  - Creates a consistent appearance across the page.
+  - Keeps the navigation visually harmonious with the overall design.
+- **Status:** Decision recorded; implementation pending.
+
+### Session 75 — Navigation Bar Separation
+
+- **Options considered:**
+  - Thin bottom border.
+  - Soft shadow.
+- **Selected:** Thin bottom border.
+- **Decision and justification:**
+  - Subtly separates navigation from page content.
+  - Maintains the minimalistic design.
+  - Avoids unnecessary visual effects.
+- **Status:** Decision recorded; implementation pending.
+
+### Session 76 — Navigation Bar Content Width
+
+- **Options considered:**
+  - Full-width navigation content.
+  - Navigation content aligned with the catalog container.
+- **Selected:** Navigation content aligned with the catalog container.
+- **Decision and justification:**
+  - Keeps navigation and catalog aligned.
+  - Creates a consistent page layout.
+  - Improves visual balance.
+- **Status:** Decision recorded; implementation pending.
+
+### Session 77 — Navigation Bar Z-Index
+
+- **Options considered:**
+  - Moderate z-index (10).
+  - High z-index (100).
+- **Selected:** Moderate z-index (10).
+- **Decision and justification:**
+  - Keeps the sticky navigation above regular page content.
+  - Avoids unnecessarily high stacking priority.
+  - Reduces potential conflicts with other interface layers.
+- **Status:** Decision recorded; implementation pending.
+
+### Session 78 — Navigation Bar Mobile Behavior
+
+- **Options considered:**
+  - Keep all navigation elements in one row.
+  - Move the theme switch into a separate menu.
+- **Selected:** Keep all navigation elements in one row.
+- **Decision and justification:**
+  - Keeps navigation simple and accessible.
+  - Avoids unnecessary mobile menus.
+  - Fits the three navigation elements into a compact layout.
+- **Status:** Decision recorded; implementation pending.
+
+### Session 79 — Mobile Navigation Spacing
+
+- **Options considered:**
+  - Keep desktop spacing on mobile.
+  - Reduce horizontal spacing on mobile.
+- **Selected:** Reduce horizontal spacing on mobile.
+- **Decision and justification:**
+  - Makes better use of limited screen width.
+  - Keeps navigation elements comfortably separated.
+  - Preserves a clean mobile layout.
+- **Status:** Decision recorded; implementation pending.
+
+### Session 80 — Navigation Control Touch Targets
+
+- **Options considered:**
+  - Compact icon buttons.
+  - Touch-friendly buttons with at least 44 × 44 px clickable areas.
+- **Selected:** Touch-friendly buttons with at least 44 × 44 px clickable areas.
+- **Decision and justification:**
+  - Improves usability on mobile devices.
+  - Makes navigation controls easier to tap.
+  - Supports accessibility.
+- **Status:** Decision recorded; implementation pending.
+
+### Session 81 — Catalog Page Heading
+
+- **Options considered:**
+  - Simple catalog heading.
+  - Decorative heading with additional elements.
+- **Selected:** Simple catalog heading.
+- **Decision and justification:**
+  - Keeps the interface minimalistic.
+  - Makes the product catalog easy to identify.
+  - Avoids unnecessary decoration.
+- **Status:** Decision recorded; implementation pending.
+
+### Session 82 — Product Loading State
+
+- **Options considered:**
+  - Simple loading message.
+  - Animated skeleton product cards.
+- **Selected:** Simple loading message.
+- **Decision and justification:**
+  - Keeps the implementation straightforward.
+  - Avoids unnecessary animations.
+  - Provides clear feedback while products load.
+- **Status:** Decision recorded; implementation pending.
+
+### Session 83 — Product Loading Error State
+
+- **Options considered:**
+  - Error message only.
+  - Error message with a retry button.
+- **Selected:** Error message with a retry button.
+- **Decision and justification:**
+  - Clearly communicates loading failures.
+  - Allows users to retry without reloading the page.
+  - Improves the user experience.
+- **Status:** Decision recorded; implementation pending.
+
+### Session 84 — Product Catalog Empty State
+
+- **Options considered:**
+  - Simple empty-state message.
+  - Empty-state illustration with additional text.
+- **Selected:** Simple empty-state message.
+- **Decision and justification:**
+  - Keeps the interface lightweight.
+  - Avoids unnecessary visual elements.
+  - Clearly communicates that no products are available.
+- **Status:** Decision recorded; implementation pending.
+
+### Session 85 — Cart Layout on Mobile
+
+- **Options considered:**
+  - Keep the desktop two-column layout.
+  - Stack cart items and order summary vertically.
+- **Selected:** Stack cart items and order summary vertically.
+- **Decision and justification:**
+  - Uses available mobile screen width efficiently.
+  - Keeps cart items readable.
+  - Makes the order summary accessible below the cart items.
+- **Status:** Decision recorded; implementation pending.
+
+### Session 86 — Keyboard Focus Indicators
+
+- **Options considered:**
+  - Minimal browser-default focus indicators.
+  - Clearly visible custom focus indicators.
+- **Selected:** Clearly visible custom focus indicators.
+- **Decision and justification:**
+  - Improves keyboard navigation.
+  - Makes the currently focused element easy to identify.
+  - Supports accessibility without changing the overall design.
+- **Status:** Decision recorded; implementation pending.
+
+### Session 87 — Reduced Motion Support
+
+- **Options considered:**
+  - Use the same transitions for all users.
+  - Respect the prefers-reduced-motion setting.
+- **Selected:** Respect the prefers-reduced-motion setting.
+- **Decision and justification:**
+  - Respects user accessibility preferences.
+  - Reduces unnecessary motion.
+  - Keeps theme transitions comfortable.
+- **Status:** Decision recorded; implementation pending.
+
+### Session 88 — Final Interface Consistency
+
+- **Options considered:**
+  - Use independent styles for individual components.
+  - Maintain shared design rules across the application.
+- **Selected:** Maintain shared design rules across the application.
+- **Decision and justification:**
+  - Keeps colors, spacing, typography, and controls consistent.
+  - Makes the application easier to maintain.
+  - Creates a cohesive shopping experience.
+- **Status:** Decision recorded; implementation pending.
+
+### Session 89 — Theme Context API
+
+- **Options considered:**
+  - A: `theme` + `toggleTheme()`.
+  - B: `theme` + `setTheme(theme)`.
+- **Selected:** A — `theme` + `toggleTheme()`.
+- **Decision and justification:**
+  - Provides a simple API for the theme switch button.
+  - Encapsulates theme switching inside the context.
+- **Status:** Decision recorded; implementation pending.
+
+### Session 90 — Initial Theme Priority Update
+
+- **Previous decision:** A manually selected theme saved in localStorage takes priority.
+- **Updated decision:** Always detect the system color scheme on startup.
+- **Justification:**
+  - Keeps the application synchronized with the operating system preference.
+  - Avoids restoring an outdated manual theme choice.
+- **Status:** Decision recorded; implementation pending.
+
+### Session 91 — Application Routing Structure
+
+- **Options considered:**
+  - Place BrowserRouter inside App with Navbar outside Routes.
+  - Place navigation separately on each page.
+- **Selected:** BrowserRouter inside App, with a shared Navbar before Routes.
+- **Decision and justification:**
+  - Keeps navigation visible across all pages.
+  - Avoids duplicating navigation components.
+  - Separates catalog and cart into independent routes.
+  - Keeps ThemeProvider above the router.
+- **Status:** Decision recorded; implementation pending.
