@@ -1642,6 +1642,10 @@
 
 ### Session 102 — Cart Item Quantity Component
 
-- **Decision:** Extract cart quantity controls into a separate `CartItemQuantity` component.
-- **Rationale:** Keep `CartItem` concise and separate quantity management from product presentation.
-- **Status:** Decision recorded; implementation pending.
+- **Implemented:**
+  - Extracted cart quantity controls into `src/components/CartItemQuantity.tsx`.
+  - Updated `CartItem` to use the new component.
+- **Decision and rationale:**
+  - Keeps `CartItem` concise.
+  - Separates quantity management from product presentation.
+- **Status:** Completed.
