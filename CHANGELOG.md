@@ -1735,3 +1735,30 @@
 - Verified the production build and E2E tests locally.
 - **Result:** All 5 Playwright E2E tests passed.
 - **Status:** Completed locally; pending commit and GitHub Actions verification.
+
+## Session 109: Move Product Loading to App Level
+
+- **Decision:** Move product loading from `CatalogPage` to `App`.
+- **Reasoning:**
+  - Product data is required by both CatalogPage and CartPage.
+  - Loading products at the App level ensures the catalog is available
+    when the user opens or reloads the cart page directly.
+  - Avoids duplicating product-loading logic across pages.
+- **Supersedes:** Session 93, which assigned product loading to CatalogPage.
+- **Result:** Product loading is now handled by App.
+- **Validation:** Unit tests and production build passed.
+- **Status:** Completed.
+
+## Session 110: Update Tests for App-Level Product Loading
+
+- **Decision:** Move product-loading lifecycle tests from CatalogPage to App.
+- **CatalogPage tests:** Verify rendering only; initialize products directly in the store.
+- **App tests:** Verify that App starts product loading with an AbortSignal
+  and aborts the request on unmount.
+- **Reasoning:** Tests should verify the responsibilities of the components
+  after the architectural change.
+- **Validation:**
+  - `pnpm lint` — 0 warnings and 0 errors.
+  - `pnpm build` — passed.
+  - `pnpm test` — 110 tests passed across 12 files.
+- **Status:** Completed.

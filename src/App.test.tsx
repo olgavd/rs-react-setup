@@ -2,6 +2,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from './App';
 import { ThemeProvider } from './context/ThemeProvider';
+import { useProductsStore } from './store/productsStore';
 
 vi.mock('./pages/CatalogPage', () => ({
   CatalogPage: () => <h1>Catalog page</h1>,
@@ -19,15 +20,25 @@ function renderApp() {
   );
 }
 
-describe('App', () => {
-  beforeEach(() => {
-    vi.stubGlobal('matchMedia', vi.fn().mockReturnValue({ matches: false }));
-  });
+const originalLoadProducts = useProductsStore.getState().loadProducts;
 
-  afterEach(() => {
-    vi.unstubAllGlobals();
+beforeEach(() => {
+  vi.stubGlobal('matchMedia', vi.fn().mockReturnValue({ matches: false }));
+  useProductsStore.setState({
+    products: [],
+    status: 'idle',
+    error: null,
+    requestId: 0,
+    activeSignal: undefined,
+    loadProducts: originalLoadProducts,
   });
+});
 
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
+
+describe('App navigation and theme', () => {
   it('renders the main navigation', () => {
     renderApp();
 
@@ -65,5 +76,33 @@ describe('App', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Switch to dark theme' }));
 
     expect(screen.getByRole('button', { name: 'Switch to light theme' })).toBeInTheDocument();
+  });
+});
+
+describe('App product loading', () => {
+  it('loads products when the app mounts', () => {
+    const loadProducts = vi.fn(() => Promise.resolve());
+    useProductsStore.setState({ loadProducts });
+
+    renderApp();
+
+    expect(loadProducts).toHaveBeenCalledOnce();
+    expect(loadProducts).toHaveBeenCalledWith(expect.any(AbortSignal));
+  });
+
+  it('aborts the request when the app unmounts', () => {
+    let receivedSignal: AbortSignal | undefined;
+
+    const loadProducts = vi.fn((signal?: AbortSignal) => {
+      receivedSignal = signal;
+      return Promise.resolve();
+    });
+
+    useProductsStore.setState({ loadProducts });
+
+    const { unmount } = renderApp();
+    unmount();
+
+    expect(receivedSignal?.aborted).toBe(true);
   });
 });
