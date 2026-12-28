@@ -16,7 +16,7 @@ export function ThemeProvider({ children }: ThemeProviderProps) {
     setTheme((currentTheme) => (currentTheme === 'light' ? 'dark' : 'light'));
   };
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme);
+    document.documentElement.dataset.theme = theme;
   }, [theme]);
 
   const contextValue: ThemeContextValue = {

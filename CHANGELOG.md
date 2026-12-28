@@ -1535,3 +1535,39 @@
   - Separates catalog and cart into independent routes.
   - Keeps ThemeProvider above the router.
 - **Status:** Decision recorded; implementation pending.
+
+### Session 92 — Page Components Organization
+
+- **Options considered:**
+  - A: Store page components in a dedicated `pages/` directory.
+  - B: Store page components in a `routes/` directory.
+- **Selected:** A — dedicated `pages/` directory.
+- **Decision and justification:**
+  - Clearly separates full application pages from reusable components.
+  - Keeps routing configuration in `App.tsx`.
+  - Makes the project structure easier to understand and maintain.
+- **Status:** Decision recorded; implementation pending.
+
+### Session 93 — Catalog Page Data Loading
+
+- **Options considered:**
+  - A: Keep product loading in App.tsx.
+  - B: Move product loading into CatalogPage.
+- **Selected:** B — CatalogPage manages product loading.
+- **Decision and justification:**
+  - Keeps App.tsx focused on application routing.
+  - Makes CatalogPage responsible for catalog data.
+  - Separates page responsibilities.
+- **Status:** Decision recorded; implementation pending.
+
+### Session 94 — Page and App Test Organization
+
+- **Options considered:**
+  - A: Move catalog loading tests into CatalogPage.test.tsx.
+  - B: Keep all tests in App.test.tsx.
+- **Selected:** A — separate tests by component responsibility.
+- **Decision and justification:**
+  - Keeps catalog loading tests close to CatalogPage.
+  - Makes App tests focused on routing and navigation.
+  - Improves test organization and maintainability.
+- **Status:** Decision recorded; implementation pending.

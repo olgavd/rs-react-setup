@@ -1,24 +1,16 @@
-import { useEffect } from 'react';
-import { useProductsStore } from './store/productsStore';
-import { ProductList } from './components/ProductList';
+import { BrowserRouter, Route, Routes } from 'react-router';
+import { Navbar } from './components/Navbar';
+import { CartPage } from './pages/CartPage';
+import { CatalogPage } from './pages/CatalogPage';
 
 export function App() {
-  const loadProducts = useProductsStore((state) => state.loadProducts);
-
-  useEffect(() => {
-    const controller = new AbortController();
-
-    void loadProducts(controller.signal);
-
-    return () => {
-      controller.abort();
-    };
-  }, [loadProducts]);
-
   return (
-    <main>
-      <h1>Mini-shop</h1>
-      <ProductList />
-    </main>
+    <BrowserRouter>
+      <Navbar />
+      <Routes>
+        <Route path="/" element={<CatalogPage />} />
+        <Route path="/cart" element={<CartPage />} />
+      </Routes>
+    </BrowserRouter>
   );
 }

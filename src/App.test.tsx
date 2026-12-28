@@ -1,89 +1,69 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from './App';
-import { useProductsStore } from './store/productsStore';
-import type { Product } from './types/product';
+import { ThemeProvider } from './context/ThemeProvider';
 
-const originalLoadProducts = useProductsStore.getState().loadProducts;
+vi.mock('./pages/CatalogPage', () => ({
+  CatalogPage: () => <h1>Catalog page</h1>,
+}));
 
-const mockProduct: Product = {
-  id: 1,
-  title: 'Fjallraven Backpack',
-  price: 109.95,
-  description: 'A practical backpack',
-  category: "men's clothing",
-  image: 'https://example.com/backpack.jpg',
-  rating: {
-    rate: 3.9,
-    count: 120,
-  },
-};
+vi.mock('./pages/CartPage', () => ({
+  CartPage: () => <h1>Cart page</h1>,
+}));
 
-function resetProductsStore() {
-  useProductsStore.setState({
-    products: [],
-    status: 'idle',
-    error: null,
-    loadProducts: originalLoadProducts,
-  });
-}
-
-function verifyRequestCancellation() {
-  let requestSignal: AbortSignal | undefined;
-
-  const loadProducts = vi.fn((signal?: AbortSignal) => {
-    requestSignal = signal;
-    return Promise.resolve();
-  });
-
-  useProductsStore.setState({ loadProducts });
-
-  const { unmount } = render(<App />);
-
-  expect(requestSignal).toBeInstanceOf(AbortSignal);
-
-  unmount();
-
-  expect(requestSignal?.aborted).toBe(true);
+function renderApp() {
+  return render(
+    <ThemeProvider>
+      <App />
+    </ThemeProvider>,
+  );
 }
 
 describe('App', () => {
   beforeEach(() => {
-    resetProductsStore();
+    vi.stubGlobal('matchMedia', vi.fn().mockReturnValue({ matches: false }));
   });
 
   afterEach(() => {
-    vi.restoreAllMocks();
+    vi.unstubAllGlobals();
   });
 
-  it('renders the starting heading', () => {
-    render(<App />);
+  it('renders the main navigation', () => {
+    renderApp();
 
-    expect(screen.getByRole('heading', { name: /mini-shop/iu })).toBeInTheDocument();
+    expect(screen.getByRole('navigation', { name: 'Main navigation' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Каталог' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Cart, 0 items' })).toBeInTheDocument();
   });
 
-  it('loads products when mounted', () => {
-    const loadProducts = vi.fn();
+  it('renders the catalog page by default', () => {
+    renderApp();
 
-    useProductsStore.setState({ loadProducts });
-
-    render(<App />);
-
-    expect(loadProducts).toHaveBeenCalledTimes(1);
+    expect(screen.getByRole('heading', { name: 'Catalog page' })).toBeInTheDocument();
   });
 
-  it('aborts the products request when unmounted', () => {
-    verifyRequestCancellation();
+  it('navigates to the cart page', () => {
+    renderApp();
+
+    fireEvent.click(screen.getByRole('link', { name: 'Cart, 0 items' }));
+
+    expect(screen.getByRole('heading', { name: 'Cart page' })).toBeInTheDocument();
   });
 
-  it('renders the product list', () => {
-    useProductsStore.setState({
-      products: [mockProduct],
-      loadProducts: vi.fn(),
-    });
+  it('navigates back to the catalog page', () => {
+    renderApp();
 
-    render(<App />);
+    fireEvent.click(screen.getByRole('link', { name: 'Cart, 0 items' }));
+    fireEvent.click(screen.getByRole('link', { name: 'Каталог' }));
 
-    expect(screen.getByRole('heading', { name: 'Fjallraven Backpack' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Catalog page' })).toBeInTheDocument();
+  });
+
+  it('toggles the theme', () => {
+    renderApp();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Switch to dark theme' }));
+
+    expect(screen.getByRole('button', { name: 'Switch to light theme' })).toBeInTheDocument();
   });
 });
