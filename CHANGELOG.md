@@ -56,3 +56,12 @@
 
 - **Catalog Page Decomposition (`src/hooks/useCatalogParams.ts`, `src/hooks/useCharactersList.ts`, `src/components/CharacterCard.tsx`, `src/pages/CharactersListSection.tsx`, `src/pages/CharactersPage.tsx`):** Split the monolithic `CharactersPage` component into focused, single-responsibility modules separating URL parameter synchronization, `AbortController`-managed data fetching, list state rendering, and individual character card presentation.
   - **Justification**: Improves code readability, maintainability, and adherence to linter function/file size limits while keeping each layer independently testable without altering existing routing or UI behavior.
+
+## [Unreleased] - 2027-01-01
+
+### Session 3: GitHub Pages SPA Fallback
+
+- **Decision: Shared SPA Fallback**: Chose a single shared mechanism for handling nested URLs across all modules instead of separate fallback files in each module's build.
+  - **Justification**: A shared SPA fallback avoids duplicating the same configuration across multiple modules and makes deployment easier to maintain. It provides a consistent way to handle direct visits to nested URLs and page reloads. The deployment workflow must preserve the shared fallback when publishing individual modules so that one module's deployment does not overwrite or break another module's routing.
+- **Decision: Dynamic Module Loading in Shared Fallback**: Chose to dynamically load the appropriate module's JavaScript and CSS directly from a single shared `404.html`.
+  - **Justification**: This keeps SPA fallback handling centralized in the deployment workflow and avoids requiring each module to implement its own redirect-and-restore mechanism. The fallback selects the module based on the requested URL and loads its published assets while preserving the original route.
