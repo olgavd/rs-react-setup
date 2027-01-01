@@ -125,10 +125,157 @@ jobs:
           rm -rf -- "site/$MODULE"
           mv -- ../incoming "site/$MODULE"
           printf '%s\n' "$CI_RUN_NUMBER" > "$revision"
-          if [[ "$MODULE" == routing ]]; then
-            cp -- site/routing/index.html site/404.html
-          fi
 
+      - name: Generate shared SPA fallback
+        working-directory: publication
+        run: |
+          mkdir -p site
+
+          node --input-type=module <<'NODE'
+          import { writeFile } from 'node:fs/promises';
+
+          const BASE_PATH = '/rs-react-setup/';
+
+          const ALLOWED_MODULES = [
+            'functional-components',
+            'routing',
+            'state-management',
+            'queries',
+            'advanced-hooks',
+            'forms',
+          ];
+
+          const html = `<!doctype html>
+          <html lang="en">
+            <head>
+              <meta charset="UTF-8">
+              <meta name="viewport" content="width=device-width, initial-scale=1.0">
+              <title>RS React Course</title>
+            </head>
+            <body>
+              <div id="root"></div>
+              <script>
+                const BASE_PATH = ${JSON.stringify(BASE_PATH)};
+                const ALLOWED_MODULES = ${JSON.stringify(ALLOWED_MODULES)};
+
+                const root = document.getElementById('root');
+
+                function showError(message) {
+                  document.title = message;
+                  root.replaceChildren();
+
+                  const heading = document.createElement('h1');
+                  heading.textContent = message;
+                  root.append(heading);
+                }
+
+                async function loadModule() {
+                  const path = window.location.pathname;
+
+                  if (!path.startsWith(BASE_PATH)) {
+                    showError('404 — Module not found');
+                    return;
+                  }
+
+                  const relativePath = path.slice(BASE_PATH.length);
+                  const [module] = relativePath.split('/');
+
+                  if (!ALLOWED_MODULES.includes(module)) {
+                    showError('404 — Module not found');
+                    return;
+                  }
+
+                  const moduleUrl = BASE_PATH + module + '/index.html';
+
+                  try {
+                    const response = await fetch(moduleUrl);
+
+                    if (!response.ok) {
+                      throw new Error(
+                        'Module "' + module + '" is not published.',
+                      );
+                    }
+
+                    const moduleHtml = await response.text();
+                    const parser = new DOMParser();
+                    const moduleDocument = parser.parseFromString(
+                      moduleHtml,
+                      'text/html',
+                    );
+
+                    const scriptSrc = moduleDocument
+                      .querySelector('script[type="module"][src]')
+                      ?.getAttribute('src');
+
+                    const stylesheetHref = moduleDocument
+                      .querySelector('link[rel="stylesheet"][href]')
+                      ?.getAttribute('href');
+
+                    if (!scriptSrc || !stylesheetHref) {
+                      throw new Error(
+                        'Invalid build for module "' + module + '".',
+                      );
+                    }
+
+                    const expectedAssetsPath =
+                      BASE_PATH + module + '/assets/';
+
+                    const scriptUrl = new URL(
+                      scriptSrc,
+                      window.location.origin,
+                    );
+
+                    const stylesheetUrl = new URL(
+                      stylesheetHref,
+                      window.location.origin,
+                    );
+
+                    if (
+                      scriptUrl.origin !== window.location.origin ||
+                      stylesheetUrl.origin !== window.location.origin ||
+                      !scriptUrl.pathname.startsWith(expectedAssetsPath) ||
+                      !stylesheetUrl.pathname.startsWith(expectedAssetsPath)
+                    ) {
+                      throw new Error(
+                        'Unexpected asset paths for module "' + module + '".',
+                      );
+                    }
+
+                    const stylesheet = document.createElement('link');
+                    stylesheet.rel = 'stylesheet';
+                    stylesheet.href = stylesheetUrl.href;
+                    stylesheet.onerror = () => {
+                      showError('Failed to load module styles.');
+                    };
+                    document.head.append(stylesheet);
+
+                    const appScript = document.createElement('script');
+                    appScript.type = 'module';
+                    appScript.src = scriptUrl.href;
+                    appScript.onerror = () => {
+                      showError('Failed to load module application.');
+                    };
+                    document.body.append(appScript);
+                  } catch (error) {
+                    console.error(error);
+                    showError('404 — Module not found');
+                  }
+                }
+
+                loadModule();
+              </script>
+            </body>
+          </html>`;
+
+          await writeFile('site/404.html', html);
+          NODE
+
+      - name: Commit and push pages-builds
+        working-directory: publication
+        env:
+          MODULE: ${{ needs.build.outputs.module }}
+          CI_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add --force -- site revisions
@@ -141,6 +288,7 @@ jobs:
         with:
           name: github-pages-${{ github.run_attempt }}
           path: publication/site
+
       - name: Deploy and wait for GitHub Pages
         shell: bash
         env:
